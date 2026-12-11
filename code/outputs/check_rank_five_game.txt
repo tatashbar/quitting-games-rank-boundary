@@ -1,0 +1,17 @@
+$ python3 check_rank_five_game.py
+{
+  "status": "PASS",
+  "actors": 9,
+  "singleton_rank": 5,
+  "reciprocal_min": "1",
+  "joint_deletion_checks": 502,
+  "joint_deletion_min": "1",
+  "symbolic_periods": [
+    "3 log(2)",
+    "3 log(3)"
+  ],
+  "public_cues": 9,
+  "quit_probability": "1/4",
+  "exact_two_date_opponent_kill_min": "1/9",
+  "first_coordinate_only_kill_lower": "1/12"
+}

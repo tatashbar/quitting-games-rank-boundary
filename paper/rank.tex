@@ -1,0 +1,963 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Rank Boundary for Periodic Equilibrium in Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{The Rank Boundary for Periodic Equilibrium in Quitting Games\thanks{This paper is Part~8 of a series on undiscounted quitting games. Part~1: \emph{A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games}, \href{https://doi.org/10.5281/zenodo.25037246}{doi:10.5281/zenodo.25037246}. Part~2: \emph{Logarithmic-Period Approximation in Tournament Quitting Games}, \href{https://doi.org/10.5281/zenodo.25039623}{doi:10.5281/zenodo.25039623}. Part~3: \emph{Game 201/2: Exact Nonexistence and the Unattained Zero-Regret Infimum}, \href{https://doi.org/10.5281/zenodo.25059070}{doi:10.5281/zenodo.25059070}. Part~4: \emph{Robust Nonattainment of Nash Equilibrium in a Four-Player Quitting Game}, \href{https://doi.org/10.5281/zenodo.25067942}{doi:10.5281/zenodo.25067942}. Part~5: \emph{Exact Nonexistence and Logarithmic Periods in Forked Quitting Games}, \href{https://doi.org/10.5281/zenodo.25072200}{doi:10.5281/zenodo.25072200}. Part~6: \emph{Public-State Complexity of Targeted Equilibria in Quitting Games}, \href{https://doi.org/10.5281/zenodo.25077892}{doi:10.5281/zenodo.25077892}. Part~7: \emph{Private Memory Tradeoffs in Quitting Games}, \href{https://doi.org/10.5281/zenodo.25078036}{doi:10.5281/zenodo.25078036}. Further parts are in preparation. Each part can be read on its own. The current list of parts, with a link to the repository of each (paper, programs and saved outputs), is at \url{https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md} (section Quitting games).}}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In an undiscounted quitting game each player chooses at every date whether to quit, and the game ends at the first date at which somebody quits. We ask when an exact Nash equilibrium in independent strategies can be chosen periodic in the date. We study games in which for any two players the payoffs that each receives when the other quits alone, measured from its own payoff for quitting alone, have a positive sum, every solo quit harms some player, and no player gains by quitting together with one other player. Let $S$ be a strongly connected set of players whose solo quits harm nobody outside $S$, and let $r$ be the rank of the matrix of solo-quit payoffs within $S$. Then $r\ge3$, and if $r\le4$ there is an exact equilibrium, periodic from the first date, with one possible quitter at each date and period at most $|S|$ for $r=3$ and at most $5|S|-10$ for $r=4$. At rank five this can fail. In one rational nine-player game of the class with $r=5$ there is an exact equilibrium with rational quit probabilities that is not periodic, even after finitely many dates; no exact equilibrium is periodic after finitely many dates; for each bound on the period the regret of periodic profiles is bounded below; and the least period of profiles with initial regret at most $\varepsilon\le e^{-400}$ lies between $\log(1/\varepsilon)/73$ and $3.61\log(1/\varepsilon)+15$. A public Markov signal with nine states supports an exact equilibrium of the same game. Nothing is shown for rank five or more in general.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; Nash equilibrium; exact equilibrium; periodic strategies; approximate equilibrium; public signals.
+
+\noindent\textbf{JEL codes:} C73, C72.
+
+\section{Introduction}\label{sec:intro}
+
+In a quitting game each of finitely many players chooses at every date to continue or to quit. The game ends at the first date at which somebody quits, with payoffs that depend on the set of players who quit at that date; if nobody ever quits, the players receive a fixed vector. There is no discounting. Before the end the only history is ``everybody has continued so far'', so in independent strategies without a public signal a strategy is described, along the path of play, by a sequence of quit probabilities, one for each date. We call such profiles \emph{ordinary}. An ordinary profile is \emph{periodic} if this sequence repeats, with one period common to all players, from the first date on. A periodic profile is described by finitely many numbers, and its incentive conditions reduce to finitely many continuation values. We ask when an exact Nash equilibrium can be chosen periodic.
+
+\paragraph{The class.} We normalize every player's payoff for quitting alone to zero and write $M_{ij}$ for the payoff of player $i$ when player $j$ quits alone. We study the class $\cC$ of games in which $M_{ij}+M_{ji}>0$ for any two players, every column of $M$ has a negative entry (every solo quit harms somebody), and $R_i(\{i,j\})\le0$ for any two players (no player gains by quitting together with one other player). The \emph{harm graph} has an arrow from $j$ to $i$ when $M_{ij}<0$; a \emph{sink component} is a strongly connected component that no arrow leaves.
+
+\paragraph{The results.} Theorem~\ref{thm:low} says that in a game of $\cC$ the singleton matrix $B$ of any sink component $S$ has rank at least three, and that if its rank is three or four there is an exact equilibrium, exact at every date, in which at each date exactly one player of $S$ quits with positive probability and the quit probabilities are periodic from the first date, with period at most $|S|$ at rank three and at most $5|S|-10$ at rank four. Nothing is assumed about the payoff when nobody quits or about payoffs of coalitions of three or more players. The proof finds a closed route of a piecewise linear motion on the boundary of a polytope of dimension $\operatorname{rank}B-1$ and turns it into a calendar of quit probabilities. At rank four the polytope has dimension three and its boundary is a two-sphere; a Jordan-curve argument then produces the closed route and bounds the number of its pieces.
+
+Theorem~\ref{thm:five} shows that rank five can behave differently. We give a rational nine-player game $G_9$ in the class $\cC$ whose harm graph is strongly connected and whose singleton matrix has rank five. Its players are pairs $(k,l)$ of residues modulo~$3$, and its singleton matrix is the sum of two cyclic three-player matrices, one acting on each index. In $G_9$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item there is an exact ordinary equilibrium, exact at every date, with one possible quitter at each date and rational quit probabilities, whose quit probabilities are not periodic, even after finitely many dates;
+\item no ordinary profile that is periodic after finitely many dates is an exact equilibrium, and for every bound $H$ on the number of dates before the periodic part and on the period, the regret of such profiles is bounded below by a positive number $\delta_H$;
+\item the least period of ordinary profiles that are periodic from the first date and have initial regret at most $\varepsilon$ lies between $\log(1/\varepsilon)/73$ and $3.61\log(1/\varepsilon)+15$, for $0<\varepsilon\le e^{-400}$;
+\item a public Markov signal with nine states, whose transitions do not depend on play, supports an exact equilibrium with one possible quitter in each state.
+\end{enumerate}
+In $G_9$ every quitter receives $0$, its solo payoff, in every terminal coalition, so no player gains by quitting together with others. This is the hypothesis of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) in the form restated by \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}), that each player prefers to quit alone rather than to quit with other players, if the preference is read weakly; under that reading their theorem gives $G_9$ approximate equilibria, and by (b) and (c), for ordinary approximate equilibria that are periodic after finitely many dates the larger of the transient and the period must grow as the precision improves, and for those periodic from the first date the period must grow; a long transient alone suffices for the first (Remark~\ref{rem:transient}).
+
+The mechanism behind Theorem~\ref{thm:five} is simple. In $G_9$ the continuation values of a calendar with one possible quitter per date split into two triangular blocks, one for each index. Along an exact calendar each block must move on the boundary of a triangle, and each block carries a clock: one full turn of the first block takes normalized time $3\log2$, and one full turn of the second takes $3\log3$. A periodic calendar would need a common return time, that is, $2^m=3^n$ with positive integers $m,n$, which is impossible. The lower bound in (c) is a quantitative form of this: a periodic profile with small regret can be pruned to a calendar with one possible quitter per date whose clocks nearly return, and $|m\log2-n\log3|\ge1/\max\{2^m,3^n\}$ bounds how nearly. The upper bound in (c) truncates the aperiodic exact calendar of (a) and repeats it.
+
+\paragraph{What is added and what is not.} Several ingredients are not new, and Section~\ref{sec:lit} gives the details. The calendar built from a closed route of solo-quit legs is the balanced Bellman cycle of the public notes of E.~Gershuni (\hyperlink{cite.gershuni2026cycle}{Gershuni}, \hyperlink{cite.gershuni2026cycle}{2026a}) and of \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}), and each leg is one application of the operator of \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}); our harm graph is the graph of \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}) with the arrows reversed. At rank three the perimeter walk on a polygon is the construction of \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}) for planar singleton payoffs, and the three-player game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) is an earlier instance. At rank four, for four players, the recurrence of singleton paths on the boundary of the tetrahedron and a Jordan-curve argument that bounds the number of pieces of a closed path are in notes of \hyperlink{cite.gershuni2026rank}{Gershuni} (\hyperlink{cite.gershuni2026rank}{2026b}). Exactness without subdivision when no player gains by quitting together with one other player is in Remark~1 of Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}) and Theorem~4 of Part~5 (\hyperlink{cite.atashbar2026e}{Atashbar}, \hyperlink{cite.atashbar2026e}{2026e}), for calendars on a triangle of players. Regret floors at fixed periods and least periods of order $\log(1/\varepsilon)$ are known for games \emph{without} exact equilibrium: in notes of \hyperlink{cite.gershuni2026floor}{Gershuni} (\hyperlink{cite.gershuni2026floor}{2026c}) for four-player tables, and in Theorem~3 of Part~5; Part~2 has upper bounds of this order. What is added is the statement for an arbitrary sink component of rank three or four with any number of players, the bound $5|S|-10$, and, at rank five, a game in which an exact equilibrium exists but none is periodic, together with the order $\log(1/\varepsilon)$ of the least period in a game that \emph{has} an exact equilibrium, and an exact equilibrium with nine public signal states in the same game.
+
+\paragraph{Limits.} Theorem~\ref{thm:low} is an existence result for games of $\cC$ with a sink component of rank at most four; the bounds $|S|$ and $5|S|-10$ are upper bounds, and we do not show that they are attained. We do not know whether the quit probabilities of Theorem~\ref{thm:low} at rank four can be chosen rational. Nothing is claimed for rank five or more in general: Theorem~\ref{thm:five} concerns one game. All regrets are Nash regrets; the lower bounds of Theorem~\ref{thm:five}(c) concern the regret at the first date only, with ``period'' meaning a period common to all players; the constants $1/73$ and $e^{-400}$ are what our proof gives, are crude, and are not estimates of the truth; and the floors $\delta_H$ of (b) are obtained by compactness, and explicit but very small values are given in Remark~\ref{rem:explicit}. The class $\cC$ excludes the games of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) and of Part~1, where quitting together with one other player can pay more than quitting alone. Section~\ref{sec:limits} lists all limits.
+
+\paragraph{Organization.} Section~\ref{sec:lit} describes the literature, the earlier parts of the series and the earlier public notes. Section~\ref{sec:model} defines the games, the profiles and regret, and states the results. Section~\ref{sec:geometry} sets up the continuation geometry, proves that a closed route gives an exact periodic equilibrium, and treats ranks one to three. Section~\ref{sec:rank4} proves the rank-four case. Section~\ref{sec:game9} introduces the nine-player game and proves Theorem~\ref{thm:five}(a) and (d). Section~\ref{sec:floor} proves the fixed-period floor, Theorem~\ref{thm:five}(b), and Section~\ref{sec:rate} the upper bound of (c); the lower bound of (c) is proved in Appendix~\ref{app:lower}. Section~\ref{sec:code} describes the programs, and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{Related literature and earlier work}\label{sec:lit}
+
+\paragraph{Quitting games and periodic play.} \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) prove the existence of subgame-perfect uniform approximate equilibria in quitting games in which each player prefers to quit alone rather than to quit with other players (we use the form of their hypothesis restated by \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020})); their construction goes through the correspondence that maps a continuation payoff to the equilibrium payoffs of the one-shot game. \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) give a three-player game with cyclic equilibria and no stationary approximate equilibrium. After subtracting the solo payoff, its singleton matrix is cyclic with entries $2$ and $-1$, the reciprocal sums are $1$, a quitter in a pair receives at most its solo payoff, and the rank is three; so it belongs to $\cC$, and its cyclic equilibrium is an earlier instance of Theorem~\ref{thm:low} at rank three. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) perturbed this game by a bonus for quitting in a pair and showed that the perturbed games have no exact equilibrium (his Theorem~2.1) and that the least period of their periodic approximate equilibria tends to infinity as the precision improves (his Theorem~2.2, with a sketched proof and no rate). The bonus puts these games outside $\cC$. \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}) relate quitting games to linear complementarity problems and prove the existence of approximate equilibria with public signals (sunspots), in one case with at most one possible quitter per stage (Theorem~2.11 in the arXiv version, arXiv:1707.02598). Our nine-state public equilibrium is exact and uses an explicit signal in one game.
+
+\paragraph{Absorption paths.} \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}) relate approximate equilibria to absorption paths, along which continuation payoffs move as players quit. \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}) characterize, under a condition and for generic matrices, the payoffs of subgame-perfect absorption paths along which one player at a time quits, through an operator that adds the solo-quit payoff of a player whose current continuation payoff equals its solo payoff; a leg in the sense of Section~\ref{sec:geometry} is one application of this operator. They also define, for each player $i$, the set of players $j$ with $R_j(\{i\})<0<R_i(\{j\})$ and the graph formed by these sets; under reciprocity this graph is our harm graph with the arrows reversed, and our sink components are its source components. Their Example~4.13 has five players and an absorption path whose switching times have order type $\omega\times\omega$; the continuation of that example computes the payoffs of finite periodic words of the same game and shows that they are attained. Our results concern ordinary strategies in discrete time and the periodicity of exact equilibria, which these papers do not address.
+
+\paragraph{Earlier parts of this series.} Parts~1, 3, 4 and~5 prove the absence of exact equilibria in classes and examples that lie outside $\cC$: in Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}) a quitter in a pair receives more than its solo payoff, in Parts~3 and~4 (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026c}, \hyperlink{cite.atashbar2026d}{2026d}) two players harm each other, and in Part~5 the pair rewards are positive. Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}) builds periodic profiles of regret $\varepsilon$ with period of order $\log(1/\varepsilon)$ in tournament games, by geometric subdivision of three blocks on a directed triangle (Proposition~1), and its Remark~1 observes that without a positive pair reward the profile with one date per block is an exact equilibrium of period three. Part~5 (\hyperlink{cite.atashbar2026e}{Atashbar}, \hyperlink{cite.atashbar2026e}{2026e}) proves, for its forked class, which has no exact equilibrium, that every profile periodic from the initial date with initial regret $\varepsilon$ has period at least $c\log(1/\varepsilon)$ (Theorem~3), and characterizes the tables of its enlarged class with vanishing pair rewards that have an exact equilibrium, which is then periodic with period three (Theorem~4). Our Theorem~\ref{thm:five}(c) has the same order; the difference is that $G_9$ has an exact equilibrium, so the growth of the period does not come from the absence of exact equilibrium. Part~6 (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026f}) counts the states of an exogenous public Markov signal needed to approach a given terminal law and payoff with vanishing joint quitting, and shows that in one twelve-player game the least number of states is of order $\log(1/\varepsilon)$; the model of our Theorem~\ref{thm:five}(d) is the same, but no payoff is targeted, and nine states give an exact equilibrium. Part~7 (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026g}) restricts players to private finite-state clocks; a deterministic calendar of length $H$ is such a clock with $H$ states. Theorem~\ref{thm:five}(c) concerns calendars of all players with a common period only, and says nothing about stochastic private clocks.
+
+\paragraph{Earlier public notes.} The public repository elazarg/UniformEquilibrium of E.~Gershuni contains written notes and Lean files on quitting games. The note \nolinkurl{math/exports/NO_MUTUALLY_NEGATIVE_SINGLETON_PAIR_UNIFORM_EQUILIBRIUM.md} (commit 5ecc8b8, 23 October 2026), Section~5, builds an exact periodic singleton Bellman cycle from a positive cycle of solo-quit durations, and its Section~10.7 observes that, with a positive reward for quitting in a pair, this cycle is not an exact equilibrium without subdivision (\hyperlink{cite.gershuni2026cycle}{Gershuni}, \hyperlink{cite.gershuni2026cycle}{2026a}); the Lean file \nolinkurl{UniformEquilibrium/Quitting/Cycles/BalancedSingletonCertificate.lean} (first commit ed50667, 22 August 2026; latest 22f6ed1, 22 September 2026) states the same data for any finite player set, including the condition that every player faces a positive hazard of another player, which is our funding condition. Two notes of 18 November 2026, \nolinkurl{math/exports/GENERIC_FOUR_PLAYER_SINGLETON_PATH_CLASSIFICATION.md} (commit 97e6f17) and \nolinkurl{math/exports/ALL_FOUR_PLAYER_SINGLETON_PATHS_HAVE_A_FINITE_TEST.md} (commit fc597a1) (\hyperlink{cite.gershuni2026rank}{Gershuni}, \hyperlink{cite.gershuni2026rank}{2026b}), treat singleton continuation paths of four-player games on the boundary of the tetrahedron: they use recurrence of entire trajectories, exclude infinitely many switches near a vertex, show by a Jordan-curve argument that crossings of an edge alternate so that each edge is crossed at most once, and splice a repeated point into a periodic word; they conclude that a continuous singleton path exists if and only if a finite test succeeds, and obtain approximate equilibria. Our Section~\ref{sec:rank4} extends this kind of argument from the tetrahedron to the polytope of a rank-four component with any number of facets, under reciprocity, which guarantees that a closed route exists; we do not use time-parametrized limits or minimal sets, and our bound $E_P+V_P\le5F_P-10$ gives $10$ for the tetrahedron, as in the second note. Notes of 18 November 2026, \nolinkurl{math/exports/EVERY_FIRST_QUITTER_COALITION_CAN_BE_COMPULSORY.md} (commit b414fa1) and \nolinkurl{math/exports/ALL_FOUR_FIRST_QUITTERS_AND_UNBOUNDED_JOINT_DATES.md} (commit cead5ed) (\hyperlink{cite.gershuni2026floor}{Gershuni}, \hyperlink{cite.gershuni2026floor}{2026c}), state for four-player tables without exact equilibrium a positive regret floor at every fixed bound on the period and, at one table and for a fixed payoff target, a least period of order $\log(1/\varepsilon)$. The model of a finite exogenous public Markov signal with deviators who use the whole public history is in the note \nolinkurl{math/notes/CODEX_EMMY_BOX__OBJECTIVES_AND_GLOBAL_SELECTION.md}, Section~13 (commit 16121a7, 11 October 2026) (\hyperlink{cite.gershuni2026pub}{Gershuni}, \hyperlink{cite.gershuni2026pub}{2026d}). We have not verified the proofs of these notes; our proofs do not depend on them.
+
+\paragraph{Planar singleton payoffs.} The repository bocowgill/planar-quitting-games (\hyperlink{cite.cowgill2026}{Cowgill}, \hyperlink{cite.cowgill2026}{2026}) proves, with a Lean formalization, that a quitting game has a uniform equilibrium payoff when the solo-quit payoff vectors have affine dimension at most two, for any number of players and with no condition on larger coalitions. In one case the boundary of a polygon of solo-quit inequalities is a directed cycle and one player is active at each date along each edge, which is our construction at rank three; its regret comes only from a simultaneous quit together with the active player, and it vanishes when such a quit pays the quitter at most its solo payoff. The note remarks that in three dimensions its argument does not produce a perimeter cycle. Affine dimension at most two of the solo-quit payoff vectors implies rank at most three of the normalized singleton matrix; we do not know whether the converse holds, so the two classes are not compared further.
+
+\paragraph{What this paper adds.} It adds Theorem~\ref{thm:low} for every sink component of rank three or four of a game in $\cC$, with any number of players, the bounds $|S|$ and $5|S|-10$, and the exclusion of ranks one and two; and Theorem~\ref{thm:five}: a rational game of $\cC$ at rank five with an exact ordinary equilibrium and no exact ultimately periodic one, positive regret floors at fixed periods, the order $\log(1/\varepsilon)$ of the least period with explicit crude constants, and an exact equilibrium with nine public signal states. It does not add the construction of a calendar from a closed route, the perimeter walk, the Jordan-curve method on the sphere, the existence of approximate equilibria, or logarithmic periods as a phenomenon; these are credited above.
+
+\section{Model and results}\label{sec:model}
+
+\subsection{Games, the singleton matrix and the harm graph}\label{sec:games}
+
+There are $n$ players, $I=\{1,\dots,n\}$. At each date $t=0,1,2,\dots$ every player chooses Continue or Quit. If the set $D$ of players who quit at date $t$ is nonempty, the game ends and player $i$ receives $R_i(D)$; if nobody ever quits, player $i$ receives $N_i$. Subtracting a constant from all payoffs of one player changes no incentive, and we always subtract the player's payoff for quitting alone, so that $R_i(\{i\})=0$. The \emph{singleton matrix} is
+\[
+ M_{ij}=R_i(\{j\})\qquad(i,j\in I),
+\]
+the payoff of player $i$ when player $j$ quits alone; its diagonal is zero, and $M_{\cdot j}$ denotes its column $j$.
+
+The \emph{harm graph} has vertex set $I$ and an arrow $j\to i$ when $M_{ij}<0$, that is, when a solo quit of $j$ harms $i$. A \emph{sink component} is a strongly connected component $S$ of the harm graph from which no arrow leaves: $M_{ij}\ge0$ for $j\in S$ and $i\notin S$. Every finite directed graph has a sink component. For a sink component $S$ we write $B=M[S,S]$ for the principal submatrix and $B_k$ for its column $k\in S$.
+
+\begin{definition}[The class $\cC$]\label{def:class}
+A game belongs to $\cC$ if, for any two distinct players $i,j$,
+\[
+ \text{(R)}\ \ M_{ij}+M_{ji}>0,\qquad \text{(H)}\ \ \text{column } j \text{ of } M \text{ has a negative entry},\qquad \text{(P)}\ \ R_i(\{i,j\})\le0 .
+\]
+\end{definition}
+
+Nothing is assumed about $N$ or about $R_i(D)$ for $|D|\ge3$. In the proof of Theorem~\ref{thm:low} only the following weaker conditions are used, for the sink component $S$ in question: (R) for $i,j\in S$, (H) for $j\in S$, and (P) for $i\in I$ and $j\in S$.
+
+\subsection{Profiles, periods and regret}\label{sec:profiles}
+
+\paragraph{Ordinary profiles.} A profile is \emph{ordinary} if the players use independent strategies and there is no public signal. Before the end, the only history at which a player acts is that everybody has continued, so the prescribed strategy of player $i$ is described by its \emph{quit probabilities} $p_i(t)\in[0,1]$, the probability of quitting at date $t$ if the game is still running; the players' choices at a date are independent. A deviating player may use any strategy, history-dependent and randomized; against an ordinary profile such a strategy is again a law of a stopping date. We write
+\[
+ S_t=\prod_{s<t}\prod_{j\in I}\bigl(1-p_j(s)\bigr),\qquad c_\varnothing(t)=\prod_{j\in I}\bigl(1-p_j(t)\bigr),
+\]
+for the probability that date $t$ is reached (the game is \emph{live} at $t$) and the probability that nobody quits at $t$. At every date $t$ the profile restricted to dates $t,t+1,\dots$ is again an ordinary profile, the \emph{continuation profile} from $t$; we write $V_i(t)$ for the expected payoff of $i$ in it (its \emph{value} at $t$) and $U_i(t)$ for the supremum of the payoffs of $i$ over all strategies of $i$ against the other players' continuation profile.
+
+\paragraph{Regret and exactness.} The (initial, Nash) \emph{regret} of player $i$ is $\Reg_i=U_i(0)-V_i(0)$, and $\Reg=\max_i\Reg_i$. A profile is an \emph{exact equilibrium} if $\Reg=0$, and it is \emph{exact at every date} if $U_i(t)=V_i(t)$ for all players $i$ and all dates $t$. The equilibria constructed in this paper are exact at every date; the lower bounds use only the regret at date $0$, which is the weaker requirement. We write $J$ for the probability that the game ends at a date at which two or more players quit.
+
+\paragraph{Periods.} An ordinary profile is \emph{periodic with period $H$} if $p_i(t+H)=p_i(t)$ for all players $i$ and all $t\ge0$: one period common to all players, from the initial date. It is \emph{ultimately periodic with transient $T_0$ and period $H$} if this holds for all $t\ge T_0$. Each player's own sequence $(p_i(t))_t$ may have a smaller period $H_i$; the common period is then a multiple of every $H_i$, and the least common period is the least common multiple of the $H_i$. Unless said otherwise, ``period'' means a common period.
+
+\paragraph{Funded calendars.} An ordinary profile is \emph{funded} if for every player $i$ and every date $t$ the probability that no player other than $i$ ever quits at a date $s\ge t$ is zero: a player who waits forever still sees the game end with probability one. A \emph{calendar with one possible quitter per date} is an ordinary profile in which at each date at most one player has a positive quit probability; this player is the \emph{actor} of the date. Such a profile has $J=0$.
+
+\paragraph{Public signals.} In Theorem~\ref{thm:five}(d) the players also observe the current state $\sigma_t$ of a Markov chain on a finite set $\Sigma$, with a fixed initial law and transition matrix $P$ that do not depend on play; the prescribed quit probability of player $i$ at date $t$ is $\pi_i(\sigma_t)$, depending only on the current state, and choices at a date are independent given the state. Deviators may use the whole history of states. Values $V_i(\sigma)$ and $U_i(\sigma)$ are defined from a live date at state $\sigma$; the profile is \emph{exact at every state} if $U_i(\sigma)=V_i(\sigma)$ for all $i$ and $\sigma$.
+
+\subsection{The results}\label{sec:results}
+
+\begin{mainthm}[Rank at most four]\label{thm:low}
+Let a game belong to $\cC$, let $S$ be a sink component of its harm graph and $r=\operatorname{rank}B$. Then $r\ge3$. If $r=3$ or $r=4$, there is an ordinary calendar with one possible quitter per date with the following properties: the actors are players of $S$, and every actor quits with a probability in $(0,1)$; the quit probabilities are periodic from the initial date with period $m$; the calendar is funded, play ends with probability one, $J=0$, and the profile is an exact equilibrium at every date. If $r=3$, then $m=F_P\le|S|$, where $F_P$ is the number of facets of the polygon $P$ of Section~\ref{sec:geometry}. If $r=4$, then $m\le E_P+V_P\le5F_P-10\le5|S|-10$, where $E_P,V_P,F_P$ are the numbers of edges, vertices and facets of the three-dimensional polytope $P$.
+\end{mainthm}
+
+Nothing is assumed about $N$ or about payoffs of coalitions of three or more players. The bounds on $m$ are upper bounds, and we do not show that they are attained. At rank three with rational payoffs the quit probabilities are rational, since every vertex ray of the cone $C$ has a rational generator (Proposition~\ref{prop:rank3}); at rank four we do not know whether they can be chosen rational.
+
+The game $G_9$ is defined in Section~\ref{sec:game9}: nine players $(k,l)\in(\Z/3\Z)^2$, singleton matrix $M_{(k,l),(i,j)}=A_{ki}+D_{lj}$ with two cyclic $3\times3$ matrices $A$ and $D$ (Table~\ref{tab:M}), every quitter receives $0$ in every terminal coalition, a passive player receives $1$ when at least two players quit, and $N_i=-1$ for every player.
+
+\begin{mainthm}[A rank-five game]\label{thm:five}
+The game $G_9$ belongs to $\cC$; its harm graph is strongly connected, so its only sink component is the set of all nine players; and its singleton matrix has rank five. Every quitter receives $0$, its solo payoff, in every terminal coalition. Moreover:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=3pt]
+\item There is an ordinary calendar with one possible quitter per date, with rational quit probabilities in $(0,\frac12]$, which is funded, has $J=0$, is an exact equilibrium at every date, and whose quit probabilities are not ultimately periodic.
+\item No ordinary profile that is ultimately periodic is an exact equilibrium. For every $H\ge1$ there is $\delta_H>0$ such that every ordinary profile that is ultimately periodic with transient at most $H$ and period at most $H$ has $\Reg\ge\delta_H$.
+\item Let $d(\varepsilon)$ be the least $H$ such that some ordinary profile that is periodic with period $H$ has $\Reg\le\varepsilon$. Then
+\[
+ d(\varepsilon)\le\frac{5}{\log4}\log\frac1\varepsilon+15\quad(0<\varepsilon<1),\qquad
+ d(\varepsilon)\ge\frac{1}{73}\log\frac1\varepsilon\quad(0<\varepsilon\le e^{-400}).
+\]
+The upper bound is attained by a calendar with one possible quitter per date, so with $J=0$. The lower bound holds for every ordinary profile, with any number of possible quitters per date and any probability of joint quitting.
+\item There are an exogenous Markov chain on nine states and a profile in which the quit probabilities depend only on the current state, with one possible quitter in each state and $J=0$, which is an exact equilibrium at every state.
+\end{enumerate}
+\end{mainthm}
+
+\begin{remark}[Explicit floors]\label{rem:explicit}
+The proof of the lower bound in (c) gives explicit floors (Corollary~\ref{cor:explicit}): every ordinary profile of $G_9$ that is periodic with period $H$ has $\Reg\ge\min\{e^{-400},e^{-73H}\}$, and every ordinary profile that is ultimately periodic with transient at most $H$ and period at most $H$ has $\Reg\ge\min\{e^{-800},e^{-146H}\}$. These numbers are what the proof gives; they are not estimates of the smallest regret. The floors $\delta_H$ of (b) are obtained by a separate compactness argument in Section~\ref{sec:floor}, which does not use Appendix~\ref{app:lower}.
+\end{remark}
+
+\begin{remark}[Own periods]\label{rem:ownperiod}
+If every player's own sequence has period at most $H$, the common period divides the least common multiple of $1,\dots,H$, so (b) applies with that bound, and the lower bound in (c) gives $\operatorname{lcm}(H_1,\dots,H_9)\ge\log(1/\varepsilon)/73$, hence $\max_iH_i\ge(\log(1/\varepsilon)/73)^{1/9}$. We do not determine the order of the least possible largest own period.
+\end{remark}
+
+In $G_9$ a quitter never receives more than its solo payoff, so $G_9$ satisfies the hypothesis of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) in the form restated by \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}), if the preference in that hypothesis is read weakly; under that reading their theorem gives $G_9$ approximate equilibria. By (b), ordinary approximate equilibria that are periodic after finitely many dates cannot have both bounded transients and bounded periods as the precision improves, and by (b) and (c) those that are periodic from the first date cannot have bounded periods. The long transient in (b) cannot be dropped: truncating the calendar of (a) after many dates and letting everybody wait from then on gives an ordinary profile that is periodic, with period one, after a long transient, and whose regret tends to zero as the truncation date grows (Remark~\ref{rem:transient}).
+
+\section{Continuation geometry and closed routes}\label{sec:geometry}
+
+Throughout this section and the next, the game belongs to $\cC$, $S$ is a sink component of its harm graph, $B=M[S,S]$, $B_k$ is the column of $B$ for $k\in S$, and $r=\operatorname{rank}B$.
+
+\subsection{The polytope of continuation values}
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item $|S|\ge2$; every $k\in S$ harms some player of $S$ and is harmed by some player of $S$; every row and every column of $B$ has a negative and a positive entry.
+\item There are a probability vector $x^*$ on $S$ with $Bx^*>0$ (all coordinates) and a vector $y\in\R^S$ with all coordinates positive and $y^\top B_k>0$ for every $k\in S$.
+\item Put $L(u)=y^\top u$, $E=\operatorname{im}B\subseteq\R^S$, $C=E\cap\R^S_+$, $P=\{u\in C:L(u)=1\}$ and $c_k=B_k/L(B_k)$. Then $P$ is a compact convex polytope of dimension $r-1$, and $c_k\notin P$ for every $k$.
+\item No two coordinates are proportional on $E$: there are no $k\ne l$ in $S$ and $\gamma\in\R$ with $u_k=\gamma u_l$ for all $u\in E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $k\in S$. Column $k$ of $M$ has a negative entry $M_{ik}$ by (H); then $k\to i$ is an arrow, and $i\in S$ because no arrow leaves $S$; $i\ne k$ since $M_{kk}=0$. So $|S|\ge2$, every column of $B$ has a negative entry, and, $S$ being strongly connected with at least two players, every $k\in S$ has an incoming arrow from $S$. If $B_{ik}<0$ then $B_{ki}>-B_{ik}>0$ by (R); so row $k$ has a positive entry whenever column $k$ has a negative entry, and column $k$ has a positive entry whenever row $k$ has a negative entry, which holds because $k$ is harmed by some player of $S$.
+
+(b) For a probability vector $z$ on $S$ put $\phi(z)=\max_xz^\top Bx$ over probability vectors $x$. If $z$ has two positive coordinates, $\phi(z)\ge z^\top Bz=\sum_{k<l}(B_{kl}+B_{lk})z_kz_l>0$ by (R) and $B_{kk}=0$. If $z=e_k$, row $k$ has a positive entry, so $\phi(z)>0$. As $\phi$ is continuous and the simplex compact, $\min_z\phi(z)>0$; by the minimax theorem there is $x^*$ with $\min_zz^\top Bx^*>0$, that is, $Bx^*>0$. The same argument for $B^\top$, whose rows are the columns of $B$ and have positive entries, gives a probability vector $y_0$ with $y_0^\top B_k>0$ for all $k$; put $y=(1-\eta)y_0+\eta\one/|S|$ with $\eta>0$ so small that $y^\top B_k>0$ for all $k$ still holds.
+
+(c) $L>0$ on $\R^S_+\setminus\{0\}$, so $P$ is compact; it is the intersection of a subspace with the nonnegative orthant and a hyperplane, hence a convex polytope. $E$ contains the strictly positive vector $Bx^*$, so $C$ has dimension $r$ and $P$ has dimension $r-1$. Each $c_k$ has a negative coordinate by (a), so $c_k\notin P$.
+
+(d) The functional $u\mapsto u_k$ is not identically zero on $E$, because $(Bx^*)_k>0$. If $u_k=\gamma u_l$ on $E$, then $\gamma\ne0$; applied to the columns $B_l$ and $B_k$ this gives $B_{kl}=\gamma B_{ll}=0$ and $B_{lk}=B_{kk}/\gamma=0$, contradicting $B_{kl}+B_{lk}>0$.
+\end{proof}
+
+By Lemma~\ref{lem:basic}(d), distinct coordinates define distinct hyperplanes of $E$. Every facet of $P$ is $P_k=\{u\in P:u_k=0\}$ for exactly one $k\in S$; such $k$ are called \emph{genuine}, and $F_P\le|S|$ denotes their number. A coordinate $k$ that vanishes at some point of $P$ without being genuine is \emph{redundant} there.
+
+\begin{definition}[Legs and closed routes]\label{def:route}
+Let $k\in S$, $U\in C$ with $U_k=0$, and $\tau>0$. If $U'=U+\tau B_k\in C$, the pair $(U,U')$ is a \emph{leg with label $k$} and \emph{raw time} $\tau$. Since $B_{kk}=0$ and $C$ is convex, the whole segment from $U$ to $U'$ lies in $C\cap\{u_k=0\}$. A \emph{closed route} is a finite sequence of legs $U_0\to U_1\to\dots\to U_m$, the end of each leg being the start of the next, with $U_m=\lambda U_0$ for some $\lambda>0$.
+\end{definition}
+
+For a closed route, $\lambda L(U_0)=L(U_m)=L(U_0)+\sum_t\tau_tL(B_{k_t})>L(U_0)$, so $\lambda>1$. In the section $P$, a leg with label $k$ moves the normalized point $U/L(U)$ along a straight segment towards $c_k$: indeed $(U+\tau B_k)/L(U+\tau B_k)$ is a convex combination of $U/L(U)$ and $c_k$ with weight on $c_k$ increasing in $\tau$. In particular a closed route uses at least two labels, since along legs with one label $k$ the normalized point moves strictly towards $c_k$ and cannot return. A subsegment of a leg is a leg, and two consecutive legs with the same label form one leg.
+
+\subsection{Verification and funding}
+
+The following lemma is the incentive argument used for all exact equilibria of this paper. For an ordinary profile take $\Sigma=\{0,1,2,\dots\}$ and $\sigma_t=t$.
+
+\begin{lemma}[Verification]\label{lem:verify}
+Fix a player $i$. Suppose that the other players' prescribed choices are driven by an exogenous Markov chain $(\sigma_t)$ on a countable set $\Sigma$: at a live date with state $\sigma$ the players $j\ne i$ quit independently with probabilities $\pi_j(\sigma)$, independently of the past given $\sigma$, and $\sigma_{t+1}$ is drawn from $P(\sigma,\cdot)$ independently of the choices at date $t$. For $\sigma\in\Sigma$ and $Q\subseteq I\setminus\{i\}$ let $\Pr_\sigma(Q)$ be the probability that exactly the players of $Q$ among $i$'s opponents quit. Let $w:\Sigma\to\R$ be bounded, and suppose that for every $\sigma$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=2pt]
+\item $w(\sigma)\ge\sum_{Q}\Pr_\sigma(Q)R_i(Q\cup\{i\})$ (quitting now);
+\item $w(\sigma)\ge\sum_{Q\ne\varnothing}\Pr_\sigma(Q)R_i(Q)+\Pr_\sigma(\varnothing)\,\E[w(\sigma_{t+1})\mid\sigma_t=\sigma]$ (waiting now);
+\item from every state, the probability that no opponent of $i$ ever quits is zero.
+\end{enumerate}
+Then no strategy of $i$ gives $i$ an expected payoff above $w(\sigma)$ from a live date at state $\sigma$. If moreover $w(\sigma)=V_i(\sigma)$ for all $\sigma$, then $U_i(\sigma)=V_i(\sigma)$ for all $\sigma$.
+\end{lemma}
+
+\begin{proof}
+Fix a strategy of $i$, possibly history-dependent and randomized, and start at a live date $0$ at state $\sigma_0$. Let $\tau\le\infty$ be the date at which the game ends, and let $Y_t$ be the payoff of $i$ if $\tau<t$ and $w(\sigma_t)$ if the game is live at $t$. Let $\mathcal F_t$ be the history before the choices of date $t$ (the states $\sigma_0,\dots,\sigma_t$, the choices at earlier dates and $i$'s past randomizations). On the event that the game is live at $t$, player $i$ quits at $t$ with an $\mathcal F_t$-measurable probability $\alpha$, using a randomization independent of the opponents' choices at $t$. If it quits, its expected payoff is the right-hand side of (i); if it waits, the conditional expectation of $Y_{t+1}$ is the right-hand side of (ii). Hence $\E[Y_{t+1}\mid\mathcal F_t]\le w(\sigma_t)=Y_t$ on that event, and $Y_{t+1}=Y_t$ if $\tau<t$. So $(Y_t)$ is a bounded supermartingale and $\E[Y_t]\le w(\sigma_0)$ for every $t$. The states and the opponents' choices can be generated in advance, independently of $i$'s strategy, and $\{\tau=\infty\}$ is contained in the event that no opponent ever quits, which has probability zero by (iii). So $Y_t$ converges almost surely to the payoff of $i$, and by bounded convergence the expected payoff is $\lim_t\E[Y_t]\le w(\sigma_0)$. The last sentence follows from $V_i\le U_i\le w=V_i$.
+\end{proof}
+
+We now show that a closed route gives an exact periodic equilibrium.
+
+\begin{lemma}[A closed route gives an exact periodic equilibrium]\label{lem:fund}
+Let $U_0\to U_1\to\dots\to U_m=\lambda U_0$ be a closed route with labels $k_1,\dots,k_m$ and raw times $\tau_1,\dots,\tau_m$. Put
+\[
+ c_0=\frac{\sum_t\tau_t}{\lambda-1},\qquad c_t=c_{t-1}+\tau_t,\qquad a_t=\frac{\tau_t}{c_t}\in(0,1)\qquad(t=1,\dots,m).
+\]
+Consider the ordinary calendar in which at date $d\ge0$ player $\kappa(d)=k_{m-\bar d}$ quits with probability $\alpha_d=a_{m-\bar d}$, where $\bar d=d\bmod m$, and every other player, in $S$ or not, waits. This calendar has period $m$, one actor per date, $J=0$; it is funded, play ends with probability one, and it is an exact equilibrium at every date. Neither $N$ nor the payoffs of coalitions of three or more players enter the argument.
+\end{lemma}
+
+\begin{proof}
+Let $V_t=U_t/c_t$ for $t=0,\dots,m$. From $U_t=U_{t-1}+\tau_tB_{k_t}$ and $c_t=c_{t-1}+\tau_t$,
+\[
+ V_t=(1-a_t)V_{t-1}+a_tB_{k_t},
+\]
+and $V_m=\lambda U_0/(c_0+\sum_t\tau_t)=\lambda U_0/(\lambda c_0)=V_0$. All $V_t$ lie in $C$, so $V_t\ge0$, and $(V_t)_{k_t}=(V_{t-1})_{k_t}=0$, because a leg with label $k_t$ starts and ends on $\{u_{k_t}=0\}$.
+
+Let $W(d)\in\R^I$ be the expected payoff vector of the calendar from date $d$. Over any $m$ consecutive dates the probability that nobody quits is $\prod_{t=1}^m(1-a_t)<1$, so play ends with probability one, always with a single quitter, and $W$ is the unique bounded solution of
+\[
+ W(d)=\alpha_d M_{\cdot\kappa(d)}+(1-\alpha_d)W(d+1).
+\]
+The bounded sequence $d\mapsto V_{m-\bar d}$ (with $V_0=V_m$) solves the same recursion in the coordinates of $S$, so $W_S(d)=V_{m-\bar d}\ge0$, and $W_{\kappa(d)}(d)=W_{\kappa(d)}(d+1)=0$. For $i\notin S$, $W_i(d)\ge0$, because $M_{ik}\ge0$ for $k\in S$ ($S$ is a sink component).
+
+Fix a player $i$ and apply Lemma~\ref{lem:verify} with $\sigma_t=t$ and $w=W_i$. (i) If $\kappa(d)\ne i$, quitting at $d$ pays $\alpha_dR_i(\{i,\kappa(d)\})\le0\le W_i(d)$ by (P) and $R_i(\{i\})=0$; if $\kappa(d)=i$, no opponent quits at $d$ and quitting pays $0=W_i(d)$. (ii) If $\kappa(d)\ne i$, waiting and then receiving $W_i(d+1)$ pays $\alpha_dM_{i\kappa(d)}+(1-\alpha_d)W_i(d+1)=W_i(d)$; if $\kappa(d)=i$, it pays $W_i(d+1)=0=W_i(d)$. (iii) Every $m$ consecutive dates contain an actor other than $i$, because the route uses at least two labels; so the probability that no opponent of $i$ quits during $m$ consecutive dates is at most $1-\min_ta_t<1$, and the probability that no opponent ever quits from a given date is zero. This is the funding property. Lemma~\ref{lem:verify} gives $U_i(d)=W_i(d)=V_i(d)$ at every date $d$. Only the payoffs $R_i(\{j\})$, $R_i(\{i\})$ and $R_i(\{i,j\})$ with $j\in S$ were used.
+\end{proof}
+
+\subsection{Ranks one to three}
+
+\begin{proposition}\label{prop:rank12}
+$r\ge3$.
+\end{proposition}
+
+\begin{proof}
+$B\ne0$, since its columns have negative entries. Let $f=Bx^*>0$ (Lemma~\ref{lem:basic}(b)).
+
+If $r=1$, then $E=\R f$, so $B_{ij}=f_ig_j$ for some vector $g$; the zero diagonal gives $f_jg_j=0$, so $g=0$ and $B=0$, a contradiction.
+
+If $r=2$, choose a basis $f,f'$ of $E$ and write $a_i=f_i>0$ and $\tau_i=f'_i/f_i$. Each column is $B_j=\alpha_jf+\beta_jf'$, so $B_{ij}=a_i(\alpha_j+\beta_j\tau_i)$, and $B_{jj}=0$ gives $\alpha_j=-\beta_j\tau_j$; with $c_j=\beta_j$,
+\[
+ B_{ij}=a_ic_j(\tau_i-\tau_j),\qquad B_{ij}+B_{ji}=(\tau_i-\tau_j)(a_ic_j-a_jc_i).
+\]
+By (R) the $\tau_i$ are pairwise distinct, and for $\tau_i>\tau_j$ we get $a_ic_j>a_jc_i$, that is, $c_j/a_j>c_i/a_i$: the ratio $c/a$ is strictly decreasing in $\tau$. Let $j_-$ and $j_+$ have the smallest and the largest $\tau$ (they differ, as $|S|\ge2$). Column $j_-$ has a negative entry $a_ic_{j_-}(\tau_i-\tau_{j_-})$ with $\tau_i>\tau_{j_-}$, so $c_{j_-}<0$; column $j_+$ has a negative entry with $\tau_i<\tau_{j_+}$, so $c_{j_+}>0$. Then $c_{j_-}/a_{j_-}<0<c_{j_+}/a_{j_+}$, contradicting the monotonicity.
+\end{proof}
+
+\begin{proposition}[Rank three]\label{prop:rank3}
+If $r=3$, the boundary of the polygon $P$, traversed in a suitable direction, is a closed route whose legs are its $F_P$ edges. Hence the calendar of Lemma~\ref{lem:fund} has period $F_P\le|S|$. If the payoffs are rational, its quit probabilities are rational.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be a vertex of $P$, lying on the edges $P_i$ and $P_j$. Near $v$, $C$ coincides with $\{u\in E:u_i\ge0,\ u_j\ge0\}$. The functionals on the three-dimensional space $E$ that vanish on the ray of $v$ form a plane, spanned by $u_i$ and $u_j$ (they are independent by Lemma~\ref{lem:basic}(d)); so every other coordinate $k$ with $v_k=0$ satisfies $u_k=\alpha_ku_i+\beta_ku_j$ on $E$, and $u_k\ge0$ near $v$ on $C$ forces $\alpha_k,\beta_k\ge0$. A motion with label $i$ from $v$ moves by $\tau B_i$; it keeps $u_i=0$, changes $u_j$ by $\tau B_{ji}$ and such $u_k$ by $\tau\beta_kB_{ji}$. If $B_{ji}=0$, then $B_i$ lies in the kernel of $u\mapsto(u_i,u_j)$ on $E$, which is $\R v$; this is impossible, since $v\ge0$ and $B_i$ has a negative and a positive coordinate. Hence $B_{ji}\ne0$, and likewise $B_{ij}\ne0$; by (R) at least one of them is positive. If $B_{ji}>0$, the label $i$ moves from $v$ into the edge $P_i$.
+
+The edge $P_i$ lies on the line $\{u\in E:u_i=0,\ L(u)=1\}$, which also contains $c_i$, and $c_i\notin P$. A motion with label $i$ along this line goes towards $c_i$, so each edge is traversed in one direction only: from one of its endpoints, its \emph{tail}, to the other, its \emph{head}, which is reached in finite raw time, and the whole edge is one leg. By the first paragraph each vertex is the tail of at least one of its two edges. A polygon has as many edges as vertices, and each edge has exactly one tail; so each vertex is the tail of exactly one edge. Starting at a vertex and following the edge of which it is the tail, then the edge of which the head is the tail, and so on, we go around the polygon once and return to the starting vertex after $F_P$ legs. In raw coordinates this is a closed route, since the normalized point returns. Lemma~\ref{lem:fund} gives the calendar.
+
+If the payoffs are rational, $B$ is rational, $C$ is a cone defined by rational linear equations and inequalities, and each vertex ray of $P$ has a rational generator; start the route at a rational point $U_0$ of a vertex ray. A leg from a rational point $U$ of the ray of a vertex to the ray of the next vertex, with rational generator $W$, solves $U+\tau B_i=\mu W$ in the two unknowns $\tau,\mu$. The solution is unique, because $B_i$ is not a multiple of $W\ge0$, and it is therefore rational. By induction all $U_t$, all raw times, $\lambda$, the $c_t$ and the quit probabilities $a_t$ are rational.
+\end{proof}
+
+\section{Rank four}\label{sec:rank4}
+
+In this section $r=4$, so $P$ is a three-dimensional polytope and its boundary $\partial P$ is homeomorphic to the two-sphere. Only genuine labels are used. Every edge $e$ of $P$ is $P_i\cap P_j$ for exactly two genuine $i,j$, and every vertex lies on at least three facets. We use two facts about legs. First, a leg with label $k$ that lies in $P_k$ meets an edge $P_k\cap P_l$ only at its end points, unless it runs along that edge: along the leg $u_l$ is affine and nonnegative, so if it vanishes at an interior point of the leg it vanishes on the whole leg. Second, a maximal leg in a facet, continued until it would leave $C$, ends on the relative boundary of the facet, because at a point of the relative interior of $P_k$ only the coordinate $k$ vanishes (a coordinate vanishing at such a point vanishes on the whole facet and would be proportional to $u_k$ on $E$, against Lemma~\ref{lem:basic}(d)); it ends in finite raw time, because $c_k\notin P$.
+
+\subsection{Edges and vertices}
+
+\begin{lemma}[Edges]\label{lem:edge}
+Let $e=P_i\cap P_j$ be an edge and $y$ a point of its relative interior.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item Every coordinate $k$ vanishing on $e$ satisfies $u_k=\alpha_ku_i+\beta_ku_j$ on $E$ with $\alpha_k,\beta_k\ge0$; at $y$ these are the only vanishing coordinates.
+\item A leg with label $i$ starts at $y$ if and only if $B_{ji}\ge0$; if $B_{ji}>0$ it enters the relative interior of $P_i$, and if $B_{ji}=0$ it runs along $e$.
+\item A leg with label $i$ that ends at $y$ and does not lie in $e$ exists only if $B_{ji}<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Near $y$, $C$ coincides with $\{u\in E:u_i\ge0,\ u_j\ge0\}$. The functionals on $E$ that vanish on the two-dimensional cone over $e$ form a plane, spanned by $u_i$ and $u_j$ (Lemma~\ref{lem:basic}(d)), and $u_k\ge0$ near $y$ forces $\alpha_k,\beta_k\ge0$. A coordinate that vanishes at $y$ vanishes on $e$, since it is nonnegative on $e$ and $y$ is a relative interior point. (b) Along $y+\tau B_i$ the coordinate $u_i$ stays $0$, $u_j$ changes by $\tau B_{ji}$, every other coordinate vanishing on $e$ by $\tau\beta_kB_{ji}$, where $\beta_k>0$ because $\beta_k=0$ would make $u_k$ proportional to $u_i$ on $E$ (Lemma~\ref{lem:basic}(d)), and the remaining coordinates are positive at $y$. (c) Along a leg $u\mapsto u+\tau B_i$ the coordinate $u_j$ is affine in $\tau$ with slope $B_{ji}$; it is positive before the end and $0$ at the end, so $B_{ji}<0$; if $B_{ji}=0$ it would be constant, equal to $0$, and the leg would lie in $e$.
+\end{proof}
+
+By (R), $B_{ij}$ and $B_{ji}$ are not both $\le0$. An edge $P_i\cap P_j$ is a \emph{crossing edge} if one of $B_{ij},B_{ji}$ is negative (the other is then positive), a \emph{tangent edge} if one of them is $0$ (the other is then positive), and a \emph{source edge} if both are positive. By Lemma~\ref{lem:edge}, the relative interior of a crossing edge with $B_{ji}<0<B_{ij}$ is reached only by legs in $P_i$, and the only leg that starts there has label $j$ and enters $P_j$: a path crosses it from $P_i$ to $P_j$, and no leg runs along it. The relative interior of a tangent edge with $B_{ji}=0<B_{ij}$ is reached only by legs along the edge with label $i$; such legs move towards $c_i$, which lies on the line of $e$ outside $P$, so they move in one fixed direction, from the \emph{upstream} endpoint of $e$ towards the \emph{downstream} one; from a point of the relative interior a path can continue along $e$ or leave into $P_j$. The relative interior of a source edge is never reached by a leg.
+
+\begin{lemma}[Onward leg at a vertex]\label{lem:vertex}
+If a leg with label $i$ ends at a vertex $v$, some genuine label $k\ne i$ starts a leg at $v$.
+\end{lemma}
+
+\begin{proof}
+Let $Z=\{k:v_k=0\}$. As in Lemma~\ref{lem:edge}(c), along the incoming leg each $u_k$ with $k\in Z\setminus\{i\}$ is affine with slope $B_{ki}$, nonnegative and $0$ at the end, so $B_{ki}\le0$, and therefore $B_{ik}>0$ by (R). Let $\pi:E\to\R^Z$ be the restriction to the coordinates in $Z$. Its kernel is $\R v$, since the coordinates vanishing at a vertex cut out its ray; so $W=\pi(E)$ has dimension three. Near $v$, $C$ coincides with $\{u\in E:u_Z\ge0\}$, so a label $k\in Z$ starts a leg at $v$ if and only if $\pi(B_k)\ge0$ (the other coordinates of $v$ are positive, and $\pi(B_k)\ne0$ because $B_k\notin\R v$). Let $T=\{w\in W:w\ge0\}$; its facets are $T\cap\{w_k=0\}$ for the genuine $k\in Z$, at least three of them, and $i$ is one of them.
+
+Choose $d$ in the relative interior of the facet $T\cap\{w_i=0\}$. Then $d_i=0$ and $d_k>0$ for $k\in Z\setminus\{i\}$: a coordinate that vanished on the whole facet would vanish on $\ker w_i\cap W$ and be proportional to $u_i$ on $E$. On the affine plane $\Pi=\{w\in W:w_i=1\}$ use coordinates $w=a+te_1+zd$ with a fixed $a\in\Pi$ and a fixed $e_1\in W$ with $(e_1)_i=0$, independent of $d$. For $k\in Z\setminus\{i\}$ we get $w_k=d_k(z-f_k(t))$ with $f_k$ affine. The $f_k$ are pairwise distinct: if $f_k=f_l$, then $w_k/d_k=w_l/d_l$ on $\Pi$, hence on its span $W$, against Lemma~\ref{lem:basic}(d). So $T\cap\Pi=\{z\ge f(t)\}$ with $f=\max_kf_k$. The genuine $k\ne i$ in $Z$ are those with $f_k=f$ on a nondegenerate interval $I_k$, and $I_k$ is then exactly the set where $f_k=f$; ordered from left to right these intervals are
+\[
+ I_{k_1}=(-\infty,\beta_1],\quad I_{k_2}=[\beta_1,\beta_2],\quad\dots,\quad I_{k_s}=[\beta_{s-1},\infty),\qquad s\ge2.
+\]
+For $k\in Z\setminus\{i\}$ the point $\psi_k=\pi(B_k)/B_{ik}$ lies in $\Pi$ and on the line $\{w_k=0\}$, since $B_{kk}=0$; so $\psi_k=(t_k,f_k(t_k))$ in these coordinates, and label $k$ starts a leg at $v$ if and only if $\psi_k\in T$, that is, for genuine $k$, if and only if $t_k\in I_k$.
+
+\emph{Observation.} If $f_l(t_k)>f_k(t_k)$, then $(\psi_k)_l=d_l(f_k(t_k)-f_l(t_k))<0$, that is, $B_{lk}<0$; so $B_{kl}>0$ by (R), that is, $(\psi_l)_k>0$, which means $f_l(t_l)>f_k(t_l)$.
+
+Suppose that no genuine $k_q$ starts a leg. Then $t_{k_1}\notin I_{k_1}$, so $t_{k_1}>\beta_1$. Suppose $t_{k_q}>\beta_q$ for some $q<s$. The affine function $f_{k_{q+1}}-f_{k_q}$ vanishes at $\beta_q$ and is positive just to its right, hence on $(\beta_q,\infty)$; so $f_{k_{q+1}}(t_{k_q})>f_{k_q}(t_{k_q})$, and by the observation $f_{k_{q+1}}(t_{k_{q+1}})>f_{k_q}(t_{k_{q+1}})$, which means $t_{k_{q+1}}>\beta_q$. If $q+1<s$, then $t_{k_{q+1}}\notin I_{k_{q+1}}$ gives $t_{k_{q+1}}>\beta_{q+1}$, and the induction goes on. For $q+1=s$ we obtain $t_{k_s}>\beta_{s-1}$, that is, $t_{k_s}\in I_{k_s}$, a contradiction. Hence some genuine $k_q\ne i$ starts a leg at $v$.
+\end{proof}
+
+\subsection{Jordan curves and shrinking loops}
+
+\begin{lemma}[Jordan curves]\label{lem:jordan}
+Let $\Gamma\subset\partial P$ be a simple closed curve made of finitely many straight segments, and let $e=P_i\cap P_j$ be a crossing edge with $B_{ji}<0<B_{ij}$ such that $\Gamma\cap\relint e$ is finite and at each of its points $\Gamma$ passes from $P_i$ to $P_j$ (a segment of $\Gamma$ in $P_i$ ends there and a segment in $P_j$ begins). Then $\Gamma\cap\relint e$ has at most one point.
+\end{lemma}
+
+\begin{proof}
+By the Jordan curve theorem on the sphere, $\partial P\setminus\Gamma$ has exactly two components, and every point of $\Gamma$ lies on the boundary of both. Orient $\Gamma$ and $\partial P$. Near a point of a straight segment of $\Gamma$ the points on the left of $\Gamma$ lie in one component, which we call the left component, and the points on the right in the other; this assignment does not depend on the point, because it is locally constant along $\Gamma$ and $\Gamma$ is connected. Unfolding $P_i\cup P_j$ along $e$ gives a planar neighbourhood of $\relint e$ in which $P_i$ lies on one fixed side of $e$ and $P_j$ on the other. Orient $e$. At every point $y$ of $\Gamma\cap\relint e$ the oriented curve $\Gamma$ crosses the oriented segment $e$ from the $P_i$ side to the $P_j$ side, so near every such $y$ the segment of $\Gamma$ that ends at $y$ lies on the $P_i$ side of $e$ and the segment that begins at $y$ on the $P_j$ side; these two segments cut a small disc around $y$ into two sectors, one containing the part of $e$ just before $y$ and the other the part just beyond $y$, and with the fixed orientations the sector on the left of $\Gamma$ is the same one at every such $y$; hence the part of $e$ just beyond $y$ lies in the same component, say the left one, at every such $y$, and the part just before $y$ lies in the right one. If $y_1,y_2$ were consecutive such points along $e$, the open segment between them would miss $\Gamma$, yet it would start in the left component (just beyond $y_1$) and end in the right one (just before $y_2$), a contradiction.
+\end{proof}
+
+\begin{lemma}[No shrinking loops at a vertex]\label{lem:shrink}
+Let $v$ be a vertex and $e=P_i\cap P_j$ a crossing edge with endpoint $v$ and $B_{ji}<0<B_{ij}$. There are no sequences of points $x_k,x'_k\in\relint e$ and finite sequences of legs $\Gamma_k$ with genuine labels from $x_k$ to $x'_k$ such that $\Gamma_k$ starts with a leg into $P_j$ and ends with a leg in $P_i$, $\operatorname{dist}(x'_k,v)<\operatorname{dist}(x_k,v)$, and $\Gamma_k$ lies in a ball around $v$ whose radius tends to $0$.
+\end{lemma}
+
+\begin{proof}
+Suppose such sequences exist. Let $Z=\{l:v_l=0\}$, let $v$ and $w$ also denote the raw representatives with $L=1$ of $v$ and of the other endpoint of $e$, and let $\rho=\pi(w)\ge0$ with $\pi$ as in Lemma~\ref{lem:vertex}; $\rho_i=\rho_j=0$. A leg with label $l$ lies in $\{u_l=0\}$, and $v_l>0$ for $l\notin Z$, so for large $k$ every label used by $\Gamma_k$ lies in $Z$. A point of $e$ has a raw representative $\gamma v+\sigma w$ with $\gamma,\sigma\ge0$; its normalized distance from $v$ along $e$ is proportional to $\sigma/(\gamma+\sigma)=\sigma/L$, and its projection is $\sigma\rho$. Lift $\Gamma_k$ to raw coordinates, starting at the representative of $x_k$ with $L=1$, whose projection is $\sigma_k\rho$. Let $A^k\in\R^Z_+$ be the total raw times spent on the labels, $|A^k|=\sum_lA^k_l>0$. The raw end point represents $x'_k$; its projection is $\sigma'_k\rho$ with $\sigma'_k\ge0$, and its value of $L$ is $1+\sum_lA^k_lL(B_l)\le1+\Lambda|A^k|$ with $\Lambda=\max_lL(B_l)$. Then
+\[
+ B[Z,Z]A^k=(\sigma'_k-\sigma_k)\rho,
+\]
+and $\operatorname{dist}(x'_k,v)<\operatorname{dist}(x_k,v)$ gives $\sigma'_k/(1+\Lambda|A^k|)\le\sigma'_k/L<\sigma_k$, so $\sigma'_k-\sigma_k<\Lambda\sigma_k|A^k|$. With $\theta=\min_{l\ne l'}(B_{ll'}+B_{l'l})>0$, and since $A^k\cdot\rho\le\|\rho\|_\infty|A^k|$,
+\[
+ \theta\sum_{l<l'}A^k_lA^k_{l'}\le(A^k)^\top B[Z,Z]A^k=(\sigma'_k-\sigma_k)\,A^k\cdot\rho<\Lambda\|\rho\|_\infty\,\sigma_k|A^k|^2 .
+\]
+The points $x_k$ tend to $v$, so $\sigma_k\to0$. Pass to a subsequence with $A^k/|A^k|\to\hat A$; the display gives $\sum_{l<l'}\hat A_l\hat A_{l'}=0$, so $\hat A=e_m$ for one label $m$, which is used by $\Gamma_k$ for large $k$ and is therefore genuine.
+
+If $\sigma_k/|A^k|$ is bounded along a further subsequence, write $B[Z,Z]A^k/|A^k|=\lambda_k\rho$ with $-\sigma_k/|A^k|\le\lambda_k<\Lambda\sigma_k$. Then $\lambda_k$ is bounded and $\limsup\lambda_k\le0$; along a subsequence $\lambda_k\to\lambda\le0$ and $\pi(B_m)=B[Z,m]=\lambda\rho$. If $\lambda=0$, then $B_m\in\ker\pi=\R v$, impossible. If $\lambda<0$, then $0=B_{mm}=\lambda\rho_m$ gives $\rho_m=0$; so the genuine facet $P_m$ contains $v$ and $w$, hence $e$, and $m\in\{i,j\}$, because exactly two facets contain an edge. But $\pi(B_m)=\lambda\rho$ and $\rho_i=\rho_j=0$ give $B_{im}=B_{jm}=0$, contradicting $B_{ji}<0$ if $m=i$ and $B_{ij}>0$ if $m=j$.
+
+If $\sigma_k/|A^k|\to\infty$, then at every point of $\Gamma_k$ the projection is $\sigma_k\rho$ plus $B[Z,Z]$ applied to the raw times spent so far, so it stays within $\|B\|_\infty|A^k|=o(\sigma_k)$ of $\sigma_k\rho$. Hence every coordinate $l\in Z$ with $\rho_l>0$ stays positive along $\Gamma_k$ for large $k$ and is never a label. The remaining labels are genuine coordinates vanishing at $v$ and $w$, hence on $e$, that is, $i$ and $j$. Along legs with labels $i$ and $j$ the raw coordinate $u_i$ never decreases ($B_{ii}=0<B_{ij}$); it becomes positive on the first leg, which has label $j$, and it is $0$ at $x'_k\in P_i$. This is a contradiction.
+\end{proof}
+
+\subsection{A closed route and the bound on its length}
+
+\begin{proposition}[Closed route at rank four]\label{prop:route}
+If $r=4$, a closed route exists.
+\end{proposition}
+
+\begin{proof}
+Build a sequence of maximal legs. Start at a point of the relative interior of a facet $P_k$ with label $k$, and continue each leg until it would leave $C$. At the end point choose the next label as follows. At a point of the relative interior of an edge reached from a facet, the edge is a crossing edge $P_i\cap P_j$ with $B_{ji}<0<B_{ij}$, by Lemma~\ref{lem:edge}(c), and the label $j$ starts a leg by Lemma~\ref{lem:edge}(b). At a vertex, Lemma~\ref{lem:vertex} gives a genuine label that starts a leg; if that leg runs along a tangent edge, it is maximal at the downstream endpoint. This gives an infinite sequence of legs of positive length. If the sequence visits some point twice, the legs between two visits, cut at that point, form a closed route.
+
+Assume that no point is visited twice. Then each vertex is visited at most once, so after some leg $N_0$ no vertex is visited. A tangent edge is entered only from its upstream endpoint and left at the downstream endpoint or into a facet, and a source edge is never reached; so after $N_0$ every leg lies in a facet and goes from a point of the relative interior of a crossing edge to another such point, where the label switches. Some crossing edge $e=P_i\cap P_j$, with $B_{ji}<0<B_{ij}$, is crossed infinitely often after $N_0$. Let $x_1,x_2,\dots$ be the successive crossings of $e$ and $\Gamma_n$ the part of the path from $x_n$ to $x_{n+1}$; it meets $e$ only at its ends. Then $\Gamma_n\cup[x_n,x_{n+1}]$ is a simple closed curve $\Gamma'_n$.
+
+\emph{Monotonicity.} Unfold $P_i\cup P_j$ along $e$. Near $x_{n+1}$ the curve $\Gamma'_n$ consists of the segment $[x_n,x_{n+1}]$ and the last leg of $\Gamma_n$, which lies in $P_i$; these two arcs cut a small disc around $x_{n+1}$ into two sectors, and the one that contains the $P_j$ side of $e$ near $x_{n+1}$ also contains the part $e^+$ of $e$ beyond $x_{n+1}$. Call its component $D$. The thin strip on the $P_j$ side along the open segment $(x_n,x_{n+1})$, taken with a width that tends to $0$ at both ends (possible because $\Gamma_n$ is compact and meets $e$ only at $x_n$ and $x_{n+1}$), is connected and misses $\Gamma'_n$, so it lies in $D$, and the strip on the $P_i$ side lies in the other component $D'$, since the two sides of a segment of $\Gamma'_n$ lie in different components. Near $x_n$, the arcs of $\Gamma'_n$ are the segment $[x_n,x_{n+1}]$ and the first leg of $\Gamma_n$, in $P_j$; the sector that contains the $P_i$ side of $(x_n,x_{n+1})$ near $x_n$ also contains the part $e^-$ of $e$ beyond $x_n$, so $e^-\subset D'$ ($e^-$ is connected and misses $\Gamma'_n$). After $x_{n+1}$ the path starts into $P_j$, in $D$. It cannot meet $\Gamma_n$ again, and it can reach a point of $(x_n,x_{n+1})$ only by a leg in $P_i$, through the strip on the $P_i$ side, which lies in $D'$; so it stays in $D$, and its next crossing $x_{n+2}$ of $e$ lies in $e^+$. The crossings are therefore strictly monotone along $e$ and converge to a point $x^*$ of the closed segment $e$.
+
+\emph{Bounded itineraries.} By Lemma~\ref{lem:jordan} applied to $\Gamma'_n$ and each crossing edge $e'\ne e$, the path $\Gamma_n$ crosses every other crossing edge at most once. So its sequence of crossed edges $e,e_1,\dots,e_{L-1},e$ has $L\le E_P$, and it determines the facets in which the legs lie. Some such itinerary occurs for infinitely many $n$. Along these $n$ let the crossing points be $y^n_0=x_n,y^n_1,\dots,y^n_L=x_{n+1}$, and let $f_l$ be the label of the leg from $y^n_{l-1}$ to $y^n_l$, so that $y^n_l=s^n_ly^n_{l-1}+(1-s^n_l)c_{f_l}$ with $s^n_l\in(0,1)$. Pass to a subsequence with $y^n_l\to y_l$ and $s^n_l\to s_l$. Since $P$ is closed and $c_{f_l}\notin P$, we have $s_l>0$, $y_l\in P$, $(y_{l-1})_{f_l}=0$ and $[y_{l-1},y_l]\subset P$; so each piece with $s_l<1$ is a leg with label $f_l$, and $y_0=y_L=x^*$. If some $s_l<1$, these pieces form a closed route. If all $s_l=1$, then all $y_l=x^*$, and the paths $\Gamma_n$, which lie in the convex hull of their points $y^n_l$, shrink to $x^*$. If $x^*\in\relint e$, small paths near $x^*$ use only the labels $i$ and $j$, the only genuine coordinates vanishing at $x^*$; the raw coordinate $u_i$ is nondecreasing along them and positive after their first leg, which has label $j$, so they cannot return to $e$, a contradiction. If $x^*$ is an endpoint $v$ of $e$, the points $x_{n+1}$ are closer to $v$ than $x_n$, and the paths $\Gamma_n$ contradict Lemma~\ref{lem:shrink}.
+\end{proof}
+
+\begin{proposition}[Length of the route at rank four]\label{prop:bound}
+If $r=4$, there is a closed route with at most $E_P+V_P\le5F_P-10\le5|S|-10$ legs.
+\end{proposition}
+
+\begin{proof}
+Subdivide the legs of the route of Proposition~\ref{prop:route} at all their end points, at every isolated point where two legs meet, and at the end points of every segment that two legs have in common; these are finitely many points. Two legs meet in a segment of positive length only if they have the same label and lie in one facet, as segments towards the same $c_k$ with the same direction, or if they lie on one tangent edge, along which only one label moves, in one direction; legs with different labels in different facets meet in a segment only along an edge, which requires a tangent edge. So the pieces form a finite directed graph in which the route is a closed walk. A closed walk contains a directed cycle without repeated nodes (it has at least three arcs, since a cycle with two arcs would run along one segment in both directions), which is a simple closed curve $\Gamma$ made of pieces of legs, that is, a closed route.
+
+Merge consecutive pieces of $\Gamma$ with the same label; the number of legs is then the number of points of $\Gamma$ at which the label changes. There are none in the relative interior of a facet, where only one label exists, and none on a source edge, which is not reached. In the relative interior of a crossing edge there is at most one, by Lemma~\ref{lem:jordan}. In the relative interior of a tangent edge, $\Gamma$ enters only from the upstream endpoint, which it passes at most once, so there is at most one point at which it leaves the edge. At each vertex there is at most one, since $\Gamma$ passes each vertex at most once. Hence $\Gamma$ has at most $E_P+V_P$ legs. Euler's formula $V_P-E_P+F_P=2$ and $2E_P\ge3V_P$ (each vertex lies on at least three edges) give $E_P\le3F_P-6$ and $E_P+V_P=2E_P-F_P+2\le5F_P-10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+By Proposition~\ref{prop:rank12}, $r\ge3$. For $r=3$, Proposition~\ref{prop:rank3} gives a closed route with $F_P\le|S|$ legs; for $r=4$, Proposition~\ref{prop:bound} gives one with at most $E_P+V_P\le5F_P-10\le5|S|-10$ legs. In both cases Lemma~\ref{lem:fund} turns the route into a calendar with all the stated properties, with period equal to the number of legs.
+\end{proof}
+
+\section{The nine-player game}\label{sec:game9}
+
+\subsection{The table}
+
+For numbers $g,h>0$ let $C(g,h)$ be the $3\times3$ matrix, with rows and columns indexed by $\Z/3\Z$, whose column $i$ has entry $0$ in row $i$, $-h$ in row $i+1$ and $g$ in row $i-1$. Put
+\[
+ A=C(2,1),\qquad D=C(\tfrac32,\tfrac12),\qquad\text{so that}\qquad A_i=2e_{i-1}-e_{i+1},\qquad D_j=\tfrac32e_{j-1}-\tfrac12e_{j+1}
+\]
+for the columns. Every column of $A$ and of $D$ sums to $1$. The game $G_9$ has the nine players $(k,l)\in(\Z/3\Z)^2$ and the following payoffs:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item if player $(i,j)$ quits alone, player $(k,l)$ receives $M_{(k,l),(i,j)}=A_{ki}+D_{lj}$ (Table~\ref{tab:M});
+\item if a set $D$ of at least two players quits, every quitter receives $0$ and every other player receives $1$;
+\item if nobody ever quits, every player receives $N_{(k,l)}=-1$.
+\end{itemize}
+In particular every quitter receives $0$ in every terminal coalition, and all payoffs lie in $[-\frac32,\frac72]$, so their absolute values are at most $4$.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}c|ccccccccc@{}}
+\toprule
+ & $(0,0)$ & $(0,1)$ & $(0,2)$ & $(1,0)$ & $(1,1)$ & $(1,2)$ & $(2,0)$ & $(2,1)$ & $(2,2)$ \\
+\midrule
+$(0,0)$ & $0$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ & $2$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ & $-1$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ \\
+$(0,1)$ & $-\tfrac{1}{2}$ & $0$ & $\tfrac{3}{2}$ & $\tfrac{3}{2}$ & $2$ & $\tfrac{7}{2}$ & $-\tfrac{3}{2}$ & $-1$ & $\tfrac{1}{2}$ \\
+$(0,2)$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ & $0$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ & $2$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ & $-1$ \\
+$(1,0)$ & $-1$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ & $0$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ & $2$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ \\
+$(1,1)$ & $-\tfrac{3}{2}$ & $-1$ & $\tfrac{1}{2}$ & $-\tfrac{1}{2}$ & $0$ & $\tfrac{3}{2}$ & $\tfrac{3}{2}$ & $2$ & $\tfrac{7}{2}$ \\
+$(1,2)$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ & $-1$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ & $0$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ & $2$ \\
+$(2,0)$ & $2$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ & $-1$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ & $0$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ \\
+$(2,1)$ & $\tfrac{3}{2}$ & $2$ & $\tfrac{7}{2}$ & $-\tfrac{3}{2}$ & $-1$ & $\tfrac{1}{2}$ & $-\tfrac{1}{2}$ & $0$ & $\tfrac{3}{2}$ \\
+$(2,2)$ & $\tfrac{7}{2}$ & $\tfrac{3}{2}$ & $2$ & $\tfrac{1}{2}$ & $-\tfrac{3}{2}$ & $-1$ & $\tfrac{3}{2}$ & $-\tfrac{1}{2}$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{The singleton matrix of $G_9$: the entry in row $(k,l)$ and column $(i,j)$ is $M_{(k,l),(i,j)}=A_{ki}+D_{lj}$, the payoff of player $(k,l)$ when player $(i,j)$ quits alone.}
+\label{tab:M}
+\end{table}
+
+\begin{lemma}[Class, harm graph, rank]\label{lem:class9}
+$G_9$ belongs to $\cC$; $M_{ij}+M_{ji}$ equals $1$ if the players $i,j$ differ in exactly one index and $2$ if they differ in both; every column of $M$ has an entry at most $-\frac12$; the harm graph is strongly connected; and $\operatorname{rank}M=5$. Moreover, for every set $D$ of at least two players, $\sum_{i\in D}R_i(D\setminus\{i\})$ equals $M_{ij}+M_{ji}\ge1$ if $D=\{i,j\}$ and $|D|\ge3$ if $|D|\ge3$.
+\end{lemma}
+
+\begin{proof}
+For $k\ne i$ the two entries $A_{ki},A_{ik}$ are $-1$ and $2$, with sum $1$, and for $l\ne j$ the entries $D_{lj},D_{jl}$ are $-\frac12$ and $\frac32$, with sum $1$; the diagonal entries are $0$. This gives the reciprocal sums, hence (R). Column $(i,j)$ has the entry $A_{i+1,i}+D_{jj}=-1$ and the entry $A_{ii}+D_{j+1,j}=-\frac12$, hence (H), and (P) holds because quitters receive $0$. The arrows $(i,j)\to(i+1,j)$ and $(i,j)\to(i,j+1)$ belong to the harm graph, so it contains the directed cycles of each index with the other fixed and is strongly connected. The last statement follows from the payoff rule: in $D\setminus\{i\}$ player $i$ is passive, so it receives $M_{ij}$ if $D\setminus\{i\}=\{j\}$ and $1$ if $|D\setminus\{i\}|\ge2$.
+
+For the rank, consider the linear map $\Lambda:\R^3\times\R^3\to\R^9$, $\Lambda(a,b)_{(k,l)}=a_k+b_l$, the \emph{lift}. Column $(i,j)$ of $M$ is $\Lambda(A_i,D_j)$. The kernel of $\Lambda$ is $\{(c\one,-c\one)\}$, so $\Lambda$ is injective on $Y=\{(a,b):\sum a=\sum b\}$, and $\Lambda(Y)=\Lambda(\R^3\times\R^3)$ has dimension five. The vectors $(A_i,D_j)$ lie in $Y$. The matrices $A$ and $D$ are invertible (a circulant with first column $(0,-h,g)$ has the eigenvalues $-h\omega+g\omega^2$, $\omega^3=1$, which are $g-h\ne0$ and two numbers with imaginary part $\pm\frac{\sqrt3}{2}(g+h)\ne0$), so the differences $A_i-A_{i'}$ span the plane $\{\sum a=0\}$, and likewise for $D$. Hence the vectors $(A_i,D_j)$ span $\{(a,0):\sum a=0\}$, $\{(0,b):\sum b=0\}$ and $(A_0,D_0)\notin$ their sum; they span $Y$, and $\operatorname{rank}M=5$.
+\end{proof}
+
+Since the only sink component is the set of all players, Theorem~\ref{thm:low} does not apply to $G_9$. The first sentence of Theorem~\ref{thm:five} is Lemma~\ref{lem:class9}.
+
+\subsection{Calendars, blocks and clocks}
+
+Let a calendar with one possible quitter per date be given in which play ends with probability one. Its value vector at date $t$ is $V(t)=Mx(t)$, where $x(t)$ is the law of the (single) final quitter from $t$. Put
+\[
+ a(t)=\sum_{(i,j)}x_{(i,j)}(t)A_i,\qquad b(t)=\sum_{(i,j)}x_{(i,j)}(t)D_j ,
+\]
+the two \emph{blocks}; then $V(t)=\Lambda(a(t),b(t))$, that is, $V_{(k,l)}(t)=a_k(t)+b_l(t)$, and $\sum_ka_k(t)=\sum_lb_l(t)=1$. If the actor at date $t$ is $(i_t,j_t)$ with quit probability $q_t$, then $x(t)=q_te_{(i_t,j_t)}+(1-q_t)x(t+1)$, hence
+\begin{equation}\label{eq:blockrec}
+ a(t)=q_tA_{i_t}+(1-q_t)a(t+1),\qquad b(t)=q_tD_{j_t}+(1-q_t)b(t+1),
+\end{equation}
+and $a(t)=a(t+1)$, $b(t)=b(t+1)$ at a date without actor.
+
+Let $\Delta=\{a\in\R^3:a\ge0,\ \sum a=1\}$ and $\partial\Delta=\{a\in\Delta:\min a=0\}$, the union of the edges $E_i=\{a\in\Delta:a_i=0\}$, $i\in\Z/3\Z$. On $E_i$ we use the parameter $y=a_{i+1}\in[0,1]$, so that $a_{i-1}=1-y$. Define the \emph{clocks}
+\[
+ \theta_A(a)=i\log2+\log\frac{2}{1+y}\in\R/(3\log2)\Z,\qquad \theta_D(b)=j\log3+\log\frac{3/2}{1/2+y}\in\R/(3\log3)\Z
+\]
+for $a\in E_i$ and $b\in E_j$ (with $i,j\in\{0,1,2\}$ in the first summand). At the vertex $e_{i-1}$, which is $y=0$ on $E_i$ and $y=1$ on $E_{i+1}$, both formulas give $(i+1)\log2$, respectively $(j+1)\log3$; so $\theta_A$ and $\theta_D$ are continuous bijections of the triangle boundary onto the circles, increasing along each edge from the vertex $e_{i+1}$ to the vertex $e_{i-1}$.
+
+\begin{lemma}[One date on an edge]\label{lem:clockstep}
+Let $q\in[0,1)$, $\tau=-\log(1-q)$, $i\in\Z/3\Z$, and let $a'$ lie on the line $\{a:\sum a=1,\ a_i=0\}$ with parameter $y'=a'_{i+1}>-1$. Then $a=qA_i+(1-q)a'$ lies on the same line, with parameter $y$ given by $1+y=(1-q)(1+y')$. In particular, if $a'\in E_i$ and $a\ge0$, then $a\in E_i$ and $\theta_A(a)=\theta_A(a')+\tau$. The same holds for $D$, with $\frac12+y=(1-q)(\frac12+y')$.
+\end{lemma}
+
+\begin{proof}
+$A_{ii}=0$ and $(A_i)_{i+1}=-1$, so $a_i=0$ and $y=(1-q)y'-q$, that is, $1+y=(1-q)(1+y')$; hence $\log\frac{2}{1+y}=\log\frac{2}{1+y'}+\tau$. For $D$, $(D_j)_{j+1}=-\frac12$.
+\end{proof}
+
+\begin{lemma}[No closed route]\label{lem:route9}
+There is no periodic calendar of $G_9$ with one possible quitter per date, quit probabilities in $[0,1)$ and at least one positive quit probability, whose values satisfy $V(t)\ge0$ for all $t$ and $V_{\kappa}(t)=V_{\kappa}(t+1)=0$ whenever $\kappa$ is the actor at date $t$.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the period, $q_t$ the quit probability of the actor $(i_t,j_t)$ at date $t$ ($q_t=0$ if there is no actor), and $\varrho=\prod_{t<H}(1-q_t)<1$. Play ends with probability one, always with a single quitter, so the blocks $a(t),b(t)$ are defined, periodic in $t$, and satisfy \eqref{eq:blockrec}. At a date with actor $(i,j)=(i_t,j_t)$, $V\ge0$ gives $\min a(t)+\min b(t)\ge0$, and $V_{(i,j)}(t)=a_i(t)+b_j(t)=0$; hence $a_i(t)=\min a(t)$, $b_j(t)=\min b(t)$ and $\min a(t)+\min b(t)=0$, and the same at $t+1$. Let $g(t)=\prod_{s<t}(1-q_s)$. Since $A_{ii}=0$, \eqref{eq:blockrec} gives $g(t)a_i(t)=g(t+1)a_i(t+1)$, so $\mu(t)=g(t)\min a(t)$ satisfies $\mu(t)=\mu(t+1)$ at dates with an actor, and trivially at the other dates. As $g(t+H)=\varrho g(t)$ and $a$ has period $H$, $\mu(0)=\mu(H)=\varrho\mu(0)$, so $\mu\equiv0$ and $\min a(t)=0$ for all $t$; likewise $\min b(t)=0$. So $a(t),b(t)\in\partial\Delta$, and at a date with actor $(i,j)$ both $a(t)$ and $a(t+1)$ lie on $E_i$, and $b(t),b(t+1)$ on $E_j$. By Lemma~\ref{lem:clockstep}, $\theta_A(a(t))=\theta_A(a(t+1))+\tau_t$ and $\theta_D(b(t))=\theta_D(b(t+1))+\tau_t$ with the same $\tau_t=-\log(1-q_t)$, also at dates without actor ($\tau_t=0$). Summing over one period, $T=\sum_{t<H}\tau_t=-\log\varrho>0$ is a multiple of $3\log2$ and of $3\log3$: $T=3m\log2=3n\log3$ with positive integers $m,n$, that is, $2^m=3^n$, which is impossible since $2^m$ is even and $3^n$ odd.
+\end{proof}
+
+\subsection{The aperiodic exact equilibrium}\label{sec:aperiodic}
+
+For $s>0$ let $m(s)$ be the integer with $2^{m}\le s<2^{m+1}$ and define
+\[
+ \hat a(s)=2^{m}e_{m}+(s-2^{m})A_{m-1}\qquad(m=m(s),\ \text{indices modulo }3),
+\]
+and define $\hat b(s)$ in the same way from $D$, with $3$ in place of $2$: $\hat b(s)=3^ne_n+(s-3^n)D_{n-1}$ for $3^n\le s<3^{n+1}$. Since $A_{m-1}=2e_{m+1}-e_m$, we have $\hat a(s)=(2^{m+1}-s)e_m+2(s-2^m)e_{m+1}$ on $[2^m,2^{m+1}]$, which tends to $2^{m+1}e_{m+1}$ at the right end; so $\hat a$ is continuous, affine with slope $A_{m-1}$ on each interval $[2^m,2^{m+1}]$, nonnegative, with $\sum\hat a(s)=s$ and $\hat a_{m-1}(s)=0$ there. Likewise $D_{n-1}=\frac32e_{n+1}-\frac12e_n$ gives $\hat b(s)=\frac12(3^{n+1}-s)e_n+\frac32(s-3^n)e_{n+1}$ on $[3^n,3^{n+1}]$, with the same properties and $\hat b_{n-1}(s)=0$. We call $m(s)-1$ and $n(s)-1$ (modulo $3$) the \emph{labels} of $\hat a$ and $\hat b$ at $s$.
+
+Let $1=s_0>s_1>s_2>\cdots$ be the elements of $\{2^{-m}:m\ge0\}\cup\{3^{-n}:n\ge0\}$ in decreasing order. On each open interval $(s_{t+1},s_t)$ the labels of $\hat a$ and $\hat b$ are constant, say $i_t$ and $j_t$. The calendar $\mathcal A$ is: at date $t$ player $(i_t,j_t)$ quits with probability
+\[
+ q_t=1-\frac{s_{t+1}}{s_t},
+\]
+and nobody else quits.
+
+\begin{proposition}\label{prop:aperiodic}
+The calendar $\mathcal A$ has rational quit probabilities in $(0,\frac12]$ and one actor per date, so $J=0$; it is funded, and an exact equilibrium at every date; its quit probabilities are not ultimately periodic. This proves Theorem~\ref{thm:five}(a).
+\end{proposition}
+
+\begin{proof}
+The $s_t$ are rational, and consecutive powers of $2$ differ by the factor $2$, so $s_{t+1}/s_t\in[\frac12,1)$ and $q_t\in(0,\frac12]$ is rational. Put
+\[
+ u_{(k,l)}(t)=\frac{\hat a_k(s_t)+\hat b_l(s_t)}{s_t},
+\]
+so $u(t)=\Lambda(\hat a(s_t),\hat b(s_t))/s_t\in[0,2]^9$. Since $\hat a$ and $\hat b$ are affine on $[s_{t+1},s_t]$ with slopes $A_{i_t}$ and $D_{j_t}$, $\hat a(s_t)=\hat a(s_{t+1})+(s_t-s_{t+1})A_{i_t}$, and dividing by $s_t$,
+\[
+ u(t)=q_tM_{\cdot(i_t,j_t)}+(1-q_t)u(t+1).
+\]
+The truthful value vector $W(t)$ satisfies the same recursion, so $W(0)-u(0)=\bigl(\prod_{d<t}(1-q_d)\bigr)(W(t)-u(t))=s_t(W(t)-u(t))\to0$; hence $W(0)=u(0)$, and in the same way $W(t)=u(t)$ for every $t$. Moreover $u(t)\ge0$, and $u_{(i_t,j_t)}(t)=u_{(i_t,j_t)}(t+1)=0$, because $\hat a_{i_t}$ and $\hat b_{j_t}$ vanish on the closed interval $[s_{t+1},s_t]$.
+
+\emph{Funding.} Fix a player $(k,l)$ and dates $t<t'$. The probability that no opponent quits at the dates $t,\dots,t'-1$ is at most the product of $s_{d+1}/s_d$ over those dates $d$ whose actor has first index different from $k$, that is, $e^{-\ell}$, where $\ell$ is the total logarithmic length of the parts of $(s_{t'},s_t)$ on which the label of $\hat a$ differs from $k$. On the logarithmic scale the label of $\hat a$ is constant on intervals of length $\log2$ and runs through the three residues cyclically; a window of length $\Lambda=\log(s_t/s_{t'})$ consists of $N$ full cycles of length $3\log2$, each containing exactly $\log2$ with label $k$, and a remainder of length $\rho<3\log2$ containing at most $\min\{\rho,\log2\}$ with label $k$. So the label $k$ occupies at most $\Lambda/3+\frac23\log2$, hence $\ell\ge\frac23\Lambda-\frac23\log2$, and the probability is at most $2^{2/3}(s_{t'}/s_t)^{2/3}$, which tends to $0$ as $t'\to\infty$.
+
+\emph{Incentives.} Fix a player $i$ and apply Lemma~\ref{lem:verify} with $\sigma_t=t$ and $w=W_i=u_i$, which is bounded. (i) Quitting pays $0$ in every outcome, and $u_i(t)\ge0$. (ii) If $i$ is not the actor at $t$, waiting and then receiving $u_i(t+1)$ pays $q_tM_{i,(i_t,j_t)}+(1-q_t)u_i(t+1)=u_i(t)$; if $i$ is the actor, it pays $u_i(t+1)=0=u_i(t)$. (iii) is the funding property. So $U_i(t)=V_i(t)$ at every date.
+
+\emph{Aperiodicity.} If the quit probabilities were periodic from some date $T_0$ on, the continuation calendar from $T_0$ would be a periodic calendar with one possible quitter per date, quit probabilities in $(0,\frac12]$, $V\ge0$ and $V_\kappa(t)=V_\kappa(t+1)=0$ for every actor $\kappa$ at $t$, contradicting Lemma~\ref{lem:route9}.
+\end{proof}
+
+\subsection{The nine-state public equilibrium}\label{sec:public}
+
+Let $\Sigma=(\Z/3\Z)^2$. In state $(k,l)$ the player $(k+1,l+1)$ quits with probability $p=\frac14$ and nobody else quits. The state evolves independently of play: from $(k,l)$ the next state is $(k',l')$ with $k'$ and $l'$ independent, $k'=k$ with probability $\frac23$ and $k'=k-1$ with probability $\frac13$, $l'=l$ with probability $\frac56$ and $l'=l-1$ with probability $\frac16$. These marginals are $(e_k-pA_{k+1})/(1-p)$ and $(e_l-pD_{l+1})/(1-p)$, because $A_{k+1}=2e_k-e_{k-1}$ and $D_{l+1}=\frac32e_l-\frac12e_{l-1}$. The initial state is arbitrary.
+
+\begin{proposition}\label{prop:public}
+In this profile the value of player $(k',l')$ in state $(k,l)$ is $V_{(k',l')}(k,l)=[k'=k]+[l'=l]$, and the profile is an exact equilibrium at every state, with $J=0$. This proves Theorem~\ref{thm:five}(d).
+\end{proposition}
+
+\begin{proof}
+Write $\bar V(k,l)=\Lambda(e_k,e_l)$ for the claimed values. Under the profile the game ends at each date with probability $\frac14$, so the truthful values are the unique bounded solution of $V(\sigma)=pM_{\cdot,\kappa(\sigma)}+(1-p)\E[V(\sigma')\mid\sigma]$, where $\kappa(k,l)=(k+1,l+1)$. For $\bar V$, the expectation of the next first block is $(e_k-pA_{k+1})/(1-p)$ and that of the second is $(e_l-pD_{l+1})/(1-p)$, so
+\[
+ pM_{\cdot,\kappa(k,l)}+(1-p)\E[\bar V(\sigma')]=p\Lambda(A_{k+1},D_{l+1})+\Lambda(e_k-pA_{k+1},\,e_l-pD_{l+1})=\Lambda(e_k,e_l),
+\]
+and $\bar V=V$. One actor per state gives $J=0$.
+
+Fix a player $i=(k',l')$ and apply Lemma~\ref{lem:verify} with the chain of states and $w=V_i\ge0$. (i) Quitting pays $0\le V_i$. (ii) If $i$ is not the actor in state $\sigma$, $V_i(\sigma)$ is the value of waiting and then receiving $V_i$, by the Bellman equation. If $i$ is the actor in state $(k,l)$, so that $(k',l')=(k+1,l+1)$, then $V_i(k,l)=0$, no opponent quits, and the next first index is $k$ or $k-1$, never $k+1$, and the next second index is $l$ or $l-1$, never $l+1$; so the value of waiting is $0=V_i(k,l)$. (iii) In a state in which $i$ is not the actor, an opponent quits with probability $\frac14$. If $i=(k+1,l+1)$ is the actor in state $(k,l)$, then with probability $\frac13$ the next first index is $k-1$, the next actor has first index $k\ne k+1$, and it quits with probability $\frac14$. So from every state an opponent of $i$ quits within two dates with probability at least $\frac1{12}$, and the probability that no opponent ever quits is zero. Lemma~\ref{lem:verify} gives $U_i=V_i$ in every state.
+\end{proof}
+
+We do not claim that nine is the least number of states of a public signal with an exact equilibrium of $G_9$.
+
+\section{Regret at fixed periods}\label{sec:floor}
+
+In this section and in Appendix~\ref{app:lower} all profiles are ordinary profiles of $G_9$, with arbitrary quit probabilities: several players may quit with positive probability at the same date, and joint quitting is not excluded. For a date $t$ let $W_i(t)$ be the supremum of the payoffs of $i$ over strategies that wait at $t$, conditional on the game being live at $t$, and
+\[
+ \ell_i(t)=U_i(t)-\bigl(1-p_i(t)\bigr)W_i(t)
+\]
+the \emph{loss} of $i$ at $t$. Write $\Pr_t(D)$ for the probability that exactly the players of $D$ quit at $t$, given that $t$ is live.
+
+\begin{lemma}[Losses, joint quitting, Never]\label{lem:loss}
+For every ordinary profile of $G_9$, every player $i$ and every date $t$:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item $U_i(t)=\max\{0,W_i(t)\}\ge0$ and $\ell_i(t)\ge p_i(t)U_i(t)\ge0$;
+\item $\sum_{t\ge0}S_t\ell_i(t)\le\Reg_i$ and $S_t\bigl(U_i(t)-V_i(t)\bigr)\le\Reg_i$;
+\item $\sum_{|D|\ge2}\Pr_t(D)\le\sum_ip_i(t)U_i(t)\le\sum_i\ell_i(t)$, and $J\le\sum_i\Reg_i\le9\Reg$;
+\item $\Prob(\text{nobody ever quits})\le\Reg_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A quitter receives $0$ whatever the others do, and the others' choices do not depend on the history of $i$; so the best payoff from $t$ is the larger of $0$ (quit) and $W_i(t)$ (wait). Since $W_i(t)\le U_i(t)$, $\ell_i(t)\ge U_i(t)-(1-p_i(t))U_i(t)$.
+
+(b) Let $c_{-i}(t)$ be the probability that no opponent of $i$ quits at $t$. Under the profile, $i$ quits at $t$ with probability $p_i(t)$ and receives $0$, so $V_i(t)=(1-p_i(t))W^V_i(t)$, where $W^V_i(t)$ is the payoff of waiting at $t$ and then following the profile. The two waiting payoffs differ only after date $t$: $W_i(t)-W^V_i(t)=c_{-i}(t)\bigl(U_i(t+1)-V_i(t+1)\bigr)$. Since $(1-p_i(t))c_{-i}(t)=c_\varnothing(t)=S_{t+1}/S_t$ (when $S_t>0$),
+\[
+ S_t\bigl(U_i(t)-V_i(t)\bigr)=S_t\ell_i(t)+S_{t+1}\bigl(U_i(t+1)-V_i(t+1)\bigr).
+\]
+Summing from $t$ to $T-1$ and using that all terms are nonnegative gives $\Reg_i\ge\sum_{t<T}S_t\ell_i(t)$ (from $t=0$) and $\Reg_i\ge S_t(U_i(t)-V_i(t))$.
+
+(c) Let $C_i(t)=\sum_{\varnothing\ne Q\subseteq I\setminus\{i\}}\Pr_t^{-i}(Q)R_i(Q)$, where $\Pr_t^{-i}(Q)$ is the probability that exactly the opponents in $Q$ quit at $t$. Waiting at $t$ pays $C_i(t)$ plus $c_{-i}(t)$ times the continuation, which is at least $0$ by (a); so $U_i(t)\ge W_i(t)\ge C_i(t)$ and $p_i(t)U_i(t)\ge p_i(t)C_i(t)$. Grouping by the realized set $D$ of quitters, $p_i(t)\Pr_t^{-i}(Q)=\Pr_t(Q\cup\{i\})$, so
+\[
+ \sum_ip_i(t)C_i(t)=\sum_{|D|\ge2}\Pr_t(D)\sum_{i\in D}R_i(D\setminus\{i\})\ge\sum_{|D|\ge2}\Pr_t(D),
+\]
+by the last statement of Lemma~\ref{lem:class9}. Multiply by $S_t$, sum over $t$ and use (a), (b).
+
+(d) Let $i$ follow its prescribed strategy until a date $T$ and quit at $T$ if the game is still live. On paths on which nobody ever quits this gains $0-(-1)=1$; on paths that end at a date $\ge T$ it changes the payoff of $i$ by at most $8$; other paths are unchanged. So $\Reg_i\ge\Prob(\text{nobody ever quits})-8\Prob(T\le\text{end}<\infty)$, and the last probability tends to $0$ as $T\to\infty$.
+\end{proof}
+
+\begin{proposition}[Fixed periods]\label{prop:floor}
+For every $H\ge1$ there is $\delta_H>0$ such that every ordinary profile of $G_9$ that is ultimately periodic with transient at most $H$ and period at most $H$ has $\Reg\ge\delta_H$. No ordinary profile of $G_9$ that is ultimately periodic is an exact equilibrium. This proves Theorem~\ref{thm:five}(b).
+\end{proposition}
+
+\begin{proof}
+Suppose that profiles $p^{(n)}$ with transient $T_0\le H$ and period $H'\le H$ have $\Reg^{(n)}\to0$. Pass to a subsequence with fixed $T_0$ and $H'$ and convergent quit probabilities $p_i^{(n)}(t)\to\bar p_i(t)$ for $t<T_0+H'$; this determines the limits at all dates. Write $\bar c_\varnothing(t)$ for the limit of $c_\varnothing^{(n)}(t)$.
+
+\emph{Step 1: no certain termination.} Suppose $\bar c_\varnothing(t)=0$ for some $t<T_0+H'$, and let $t^*$ be the first such date. Then $S^{(n)}_{t^*}\to\prod_{t<t^*}\bar c_\varnothing(t)>0$, so by Lemma~\ref{lem:loss}(c) the probability of a joint quit at $t^*$, given that $t^*$ is live, tends to $0$. Since nobody quitting has limit probability $0$, some player $j$ has $\bar p_j(t^*)=1$; if another player $k$ had $\bar p_k(t^*)>0$, a joint quit would have limit probability at least $\bar p_k(t^*)>0$. So $\bar p_j(t^*)=1$ and $\bar p_k(t^*)=0$ for $k\ne j$, and $j$ quits alone at $t^*$ with probability tending to $1$. Choose $i$ with $M_{ij}\le-\frac12$ (Lemma~\ref{lem:class9}). Then $V^{(n)}_i(t^*)\to M_{ij}$, while $U^{(n)}_i(t^*)\ge0$, so by Lemma~\ref{lem:loss}(b) $\Reg^{(n)}\ge S^{(n)}_{t^*}(U^{(n)}_i(t^*)-V^{(n)}_i(t^*))$ stays bounded away from $0$, a contradiction. Hence $\bar c_\varnothing(t)>0$ for all $t$, every date $t<T_0+H'$ has reach bounded below, and by Lemma~\ref{lem:loss}(b) the continuation profiles from date $T_0$, which are periodic with period $H'$, have initial regret $\max_i(U^{(n)}_i(T_0)-V^{(n)}_i(T_0))\le\Reg^{(n)}/S^{(n)}_{T_0}\to0$. Replacing the profiles by these continuation profiles, we may assume $T_0=0$.
+
+\emph{Step 2: some $\bar p_i(t)>0$.} Then $\bar\varrho=\prod_{t<H'}\bar c_\varnothing(t)<1$, and the values of a periodic profile, which are the payoffs over one period divided by $1-\varrho$, are continuous at $\bar p$; so $V^{(n)}(t)\to\bar V(t)$, the values of $\bar p$. By Lemma~\ref{lem:loss}(c) and the lower bound on the reach, at most one player has $\bar p_i(t)>0$ at each date, and $\bar p_i(t)<1$ by Step 1. As $U\ge0$ and $U^{(n)}(t)-V^{(n)}(t)\to0$ at every date (Lemma~\ref{lem:loss}(b)), $\bar V\ge0$. If $\bar p_i(t)>0$, then Lemma~\ref{lem:loss}(a),(b) give $S^{(n)}_tp^{(n)}_i(t)U^{(n)}_i(t)\to0$, so $\bar V_i(t)=\lim U^{(n)}_i(t)=0$, and $\bar V_i(t)=(1-\bar p_i(t))\bar V_i(t+1)$, since $i$ receives $0$ when it quits and nobody else quits at $t$ in the limit, gives $\bar V_i(t+1)=0$. The limit profile contradicts Lemma~\ref{lem:route9}.
+
+\emph{Step 3: all $\bar p_i(t)=0$.} Then $S^{(n)}_t\to1$ for $t\le H'$. The law of the terminal outcome from date $t$ differs in total variation from the law from date $0$ by at most $2(1-S^{(n)}_t)\to0$. The law from date $0$ gives joint quitting and Never a probability tending to $0$ (Lemma~\ref{lem:loss}(c),(d)); along a subsequence its singleton part tends to a probability vector $x$, and $V^{(n)}(t)\to Mx$ at every date of the period, hence at every date. From $U\ge0$ and $U-V\to0$ at date $0$, $Mx\ge0$. Further $\sum_tS^{(n)}_tp^{(n)}_i(t)$ is the probability that $i$ quits at some date, which is at least the probability that $i$ quits alone, whose limit is $x_i$; and $U^{(n)}_i(t)\ge\max\{0,V^{(n)}_i(t)\}$, where $V_i^{(n)}(t)\to(Mx)_i$ uniformly in $t$ by periodicity. Lemma~\ref{lem:loss}(a),(b) give $x_i(Mx)_i\le\lim\Reg^{(n)}=0$ for every $i$, so $x^\top Mx=0$. If $x$ has two positive coordinates, $x^\top Mx=\sum_{i<j}(M_{ij}+M_{ji})x_ix_j>0$; if $x=e_j$, then $Mx=M_{\cdot j}$ has a negative entry. Both contradict.
+
+\emph{Exact profiles.} Let an ordinary profile be ultimately periodic, with transient $T_0$ and period $H'$, and exact. Apply the argument to the constant sequence $p^{(n)}=p$: Step 1 shows that $c_\varnothing(t)>0$ at all dates, the continuation profile from $T_0$ is periodic and exact by Lemma~\ref{lem:loss}(b), and Steps 2 and 3 give a contradiction.
+\end{proof}
+
+\begin{remark}[Long transients]\label{rem:transient}
+The bound on the transient in Proposition~\ref{prop:floor} cannot be dropped. Let $\mathcal A^T$ be the calendar $\mathcal A$ of Section~\ref{sec:aperiodic} up to date $T$, after which nobody quits; it is ultimately periodic with transient $T$ and period $1$. For any strategy of a player $i$, the payoffs against $\mathcal A^T$ and against $\mathcal A$ agree unless the game is live at $T$, which has probability at most $2^{2/3}s_T^{2/3}$ by the funding estimate in the proof of Proposition~\ref{prop:aperiodic}, and they differ by at most $8$; the prescribed values differ by at most $8s_T\le8\cdot2^{2/3}s_T^{2/3}$, since the two profiles agree before $T$. Since $\mathcal A$ is exact, $\Reg(\mathcal A^T)\le16\cdot2^{2/3}s_T^{2/3}\to0$.
+\end{remark}
+
+\section{The logarithmic period}\label{sec:rate}
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+For every $m\ge1$ let $K_m$ be the number of dates $t$ of the calendar $\mathcal A$ with $s_t>2^{-3m}$, so that $s_{K_m}=2^{-3m}$, and let $\mathcal A_m$ be the periodic calendar with period $K_m$ that repeats the quit probabilities and actors of the dates $0,\dots,K_m-1$ of $\mathcal A$. Then
+\[
+ K_m=3m+\Bigl\lfloor\frac{3m\log2}{\log3}\Bigr\rfloor\le5m,\qquad\Reg(\mathcal A_m)\le16\cdot4^{-m},
+\]
+and $\mathcal A_m$ has one actor per date, so $J=0$. Consequently $d(\varepsilon)\le\frac{5}{\log4}\log\frac1\varepsilon+15$ for $0<\varepsilon<1$, which is the upper bound of Theorem~\ref{thm:five}(c).
+\end{proposition}
+
+\begin{proof}
+The dates $0,\dots,K_m-1$ correspond to the points $s_t\in(2^{-3m},1]$ of $\{2^{-j}\}\cup\{3^{-n}\}$: the $3m$ points $2^{-j}$ with $0\le j<3m$, and the points $3^{-n}$ with $n\ge1$ and $n\log3<3m\log2$ (equality is impossible); this gives the formula for $K_m$, and $\log2/\log3<\frac23$ gives $K_m\le5m$.
+
+Fix a player $(k,l)$. On the logarithmic scale the interval $(2^{-3m},1)$ consists of $3m$ intervals of length $\log2$ on which the label of $\hat a$ is constant, running through the three residues $m$ times each. As in the funding estimate of Proposition~\ref{prop:aperiodic}, the probability that no opponent of $(k,l)$ quits at the dates $0,\dots,K_m-1$ is at most $e^{-2m\log2}=4^{-m}$, both under $\mathcal A$ and under $\mathcal A_m$, which agree at these dates. Let $\sigma$ be any strategy of $(k,l)$; against an ordinary profile it is a law of a stopping date. Couple the plays of $\sigma$ against $\mathcal A$ and against $\mathcal A_m$ by using the same randomness at the dates before $K_m$. The two payoffs agree unless the game is live at $K_m$, which has probability at most $4^{-m}$, and then they differ by at most $8$. Hence the payoffs of every strategy against $\mathcal A$ and against $\mathcal A_m$ differ by at most $8\cdot4^{-m}$; the prescribed profiles $\mathcal A$ and $\mathcal A_m$ themselves agree before $K_m$, so $|V_{(k,l)}^{\mathcal A}(0)-V_{(k,l)}^{\mathcal A_m}(0)|\le8s_{K_m}\le8\cdot4^{-m}$; and since $\mathcal A$ is exact,
+\[
+ U_{(k,l)}^{\mathcal A_m}(0)\le U_{(k,l)}^{\mathcal A}(0)+8\cdot4^{-m}=V_{(k,l)}^{\mathcal A}(0)+8\cdot4^{-m}\le V_{(k,l)}^{\mathcal A_m}(0)+16\cdot4^{-m}.
+\]
+Given $\varepsilon\in(0,1)$, choose $m=\lceil\log(16/\varepsilon)/\log4\rceil$; then $16\cdot4^{-m}\le\varepsilon$ and $d(\varepsilon)\le K_m\le5m\le5\bigl(\log(16/\varepsilon)/\log4+1\bigr)=\frac{5}{\log4}\log\frac1\varepsilon+15$.
+\end{proof}
+
+The calendars $\mathcal A_m$ have small regret at the initial date. We do not bound their regret at later dates of the period, where the repetition comes sooner, and we prove no bound on the period for small regret at every date.
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+Let $0<\varepsilon\le e^{-400}$. Every ordinary profile of $G_9$ that is periodic with period $H$ and has $\Reg\le\varepsilon$ satisfies $H\ge\log(1/\varepsilon)/73$.
+\end{theorem}
+
+Theorem~\ref{thm:lower} is the lower bound of Theorem~\ref{thm:five}(c); it is proved in Appendix~\ref{app:lower}. Together with Proposition~\ref{prop:upper} it shows that $d(\varepsilon)$ is of order $\log(1/\varepsilon)$. The constants $73$ and $e^{-400}$ are what the proof gives; we made no attempt to improve them.
+
+\section{The programs}\label{sec:code}
+
+The theorems rest on the written proofs. The programs check the game $G_9$, its nine-state public equilibrium, a finite stretch of an aperiodic calendar of the construction of Section~\ref{sec:aperiodic} and finitely many periodic profiles, in exact rational arithmetic: every payoff, probability, value and regret is a fraction, and every test is an exact comparison. They are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs and the data file \texttt{rank\_five\_game\_and\_public\_signal.json}, which lists the payoffs of all $512$ outcomes of $G_9$ and the public signal. In the programs player $3k+l$ is the player $(k,l)$ of the paper. The Python programs use only the standard library.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \texttt{check\_rank\_five\_game.py} builds $G_9$ from the two cyclic matrices and checks: rank five, zero diagonal, column sums $6$, the reciprocal sums $1$ and $2$, a negative entry in every column, strong connectivity of the harm graph, and, for each of the $502$ coalitions with at least two quitters, the sum over its quitters of the payoff when that quitter alone waits (the identity at the end of Lemma~\ref{lem:class9}, with minimum $1$). It checks the edge geometry of each block used in Lemma~\ref{lem:clockstep} (an edge with label $i$ runs from $e_{i+1}$ to a multiple of $e_{i-1}$, with growth factors $2$ and $3$), and, for the public signal of Section~\ref{sec:public}, the marginals, the Bellman equations of all $81$ pairs of a state and a player, the zero values of the actor now and after waiting, the nonnegative values of the other players and the bound $\frac1{12}$. The periods $3\log2$ and $3\log3$ are printed as text; their incommensurability is not computed. With the option \texttt{-{}-table} it prints the data file.
+\item \texttt{check\_rank\_five\_game.js} checks the same game a second time in JavaScript, with fractions of BigInt integers: zero diagonal, a negative entry in every column, column sums $6$, reciprocal sums at least $1$, strong connectivity, rank five, and the $81$ Bellman equations of the public signal, with the transition probabilities entered directly, together with the zero value of the actor after waiting. It does not check the nonnegativity of the other values or the funding.
+\item \texttt{check\_independently.py} is written separately from the two programs above and reads the data file. (1) It rebuilds the $512$ payoff rows from the definition of $G_9$ and compares them with the file. (2) It checks the conditions of Lemma~\ref{lem:class9} from the table, with rank five by fraction-free elimination, the lift of every column, the payoff bound $4$ and the identity for coalitions of two or more quitters. (3) It follows $65$ dates of a calendar built as in Section~\ref{sec:aperiodic}, up to a cyclic relabelling of the indices, which is a symmetry of $G_9$: the dates from scale $2^{40}$ down to scale $1$ of the functions $\hat a,\hat b$, so that both blocks are at vertices at its last date rather than at its first; this calendar is an exact equilibrium by the proof of Proposition~\ref{prop:aperiodic}, and it differs from $\mathcal A$ in the phase of the second block. At every date it checks the recursion of the values, the zero value of the actor now and after waiting, the nonnegative values of the others, that the first index of the actor changes exactly at the powers of $2$ and the second exactly at the powers of $3$, and that the survival of the opponents of a player over any three consecutive intervals between powers of $2$ is at most $\frac14$. (4) For $m=1,\dots,12$ it builds the periodic calendar that repeats the dates of this construction from scale $2^{3m}$ down to scale $1$; it has the period $K_m$ of Proposition~\ref{prop:upper}, namely $4,9,14,19,24,29,34,39,44,48,53,58$, differs from $\mathcal A_m$ only in the phase of the second block, and satisfies the bound of Proposition~\ref{prop:upper} by the same proof. For each of these calendars it computes for every player the exact value and the exact best value of any deviation by policy iteration on the periodic stopping problem, and checks that the initial regret is below $16\cdot4^{-m}$; the regrets run from $0.179$ at $m=1$ to $2.58\cdot10^{-10}$ at $m=12$, not monotonically. (5) It rebuilds the public signal, solves for the values, and computes by exact policy iteration the best value of any deviation from every state, which equals the value: the regret is exactly $0$ from every state. The least probability that an opponent quits within two dates is $\frac19$.
+\end{itemize}
+
+Every number that two programs have in common agrees. The programs support the first sentence of Theorem~\ref{thm:five} (all three), part~(d) (all three; the complete regret computation only in \texttt{check\_independently.py}), the upper bound of part~(c) at twelve values of $m$, as computed instances and not as an asymptotic statement, and part~(a) on a finite stretch of $65$ dates only, without its funding over all dates or its aperiodicity. No program supports Theorem~\ref{thm:low}, Lemma~\ref{lem:route9}, the aperiodicity in part~(a), part~(b), or the lower bound of part~(c); these rest on the written proofs. The numerical inequalities of Appendix~\ref{app:lower} are elementary and are stated in the text; no program checks them.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Theorem~\ref{thm:low} is an existence result. The bounds $|S|$ and $5|S|-10$ on the period are upper bounds and are not shown to be attained. At rank four we do not know whether the quit probabilities can be chosen rational, and we give no algorithm that finds the route.
+\item The class $\cC$ requires reciprocity, harm and the pair condition (P); without them nothing is shown. The class excludes the games of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) and of Part~1, in which a quitter in a pair receives more than its solo payoff.
+\item Nothing is claimed for sink components of rank five or more in general. Theorem~\ref{thm:five} concerns the single game $G_9$.
+\item The floors $\delta_H$ of Theorem~\ref{thm:five}(b) are obtained by compactness. The explicit floors of Corollary~\ref{cor:explicit} and the constants $1/73$ and $e^{-400}$ of Theorem~\ref{thm:five}(c) are what our proofs give; they are crude and are not estimates of the true values. The order of $d(\varepsilon)$ is determined, its constant is not.
+\item The lower bound of Theorem~\ref{thm:five}(c) concerns the regret at the first date and periods common to all players from the first date; for players' own periods we only have the weak consequence of Remark~\ref{rem:ownperiod}. The upper bound is for the regret at the first date; we do not bound the regret of the profiles $\mathcal A_m$ at later dates.
+\item We do not claim that nine is the least number of states of a public signal with an exact equilibrium of $G_9$.
+\item All regrets are Nash regrets in independent strategies. The results do not cover correlated strategies, subgame perfection in the sense of all histories, or continuous time; public signals appear only in Theorem~\ref{thm:five}(d).
+\item That $G_9$ satisfies the hypothesis of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) is shown only for the form of the hypothesis restated by \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}), with the preference read weakly; their existence theorem is used only in remarks.
+\item Several ingredients are not new, as described in Sections~\ref{sec:intro} and~\ref{sec:lit}: the calendar of a closed route (\hyperlink{cite.gershuni2026cycle}{Gershuni}, \hyperlink{cite.gershuni2026cycle}{2026a}; \hyperlink{cite.cowgill2026}{Cowgill}, \hyperlink{cite.cowgill2026}{2026}), the leg operator (\hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.}, \hyperlink{cite.akrs2026}{2026}), the perimeter walk at rank three (\hyperlink{cite.cowgill2026}{Cowgill}, \hyperlink{cite.cowgill2026}{2026}; \hyperlink{cite.ftv1997}{Flesch et~al.}, \hyperlink{cite.ftv1997}{1997}), a Jordan-curve argument for four players (\hyperlink{cite.gershuni2026rank}{Gershuni}, \hyperlink{cite.gershuni2026rank}{2026b}), exactness without subdivision on a triangle (Parts~2 and~5), and fixed-period floors and logarithmic periods in games without exact equilibrium (\hyperlink{cite.gershuni2026floor}{Gershuni}, \hyperlink{cite.gershuni2026floor}{2026c}) and Parts~2 and~5. The proofs in the notes of E.~Gershuni have not been verified by us, and ours do not depend on them.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:low} and~\ref{thm:five} are proved in the text: Theorem~\ref{thm:low} in Sections~\ref{sec:geometry} and~\ref{sec:rank4}; parts (a) and (d) of Theorem~\ref{thm:five} in Section~\ref{sec:game9}, part (b) in Section~\ref{sec:floor}, the upper bound of part (c) in Section~\ref{sec:rate} and its lower bound in Appendix~\ref{app:lower}. The proofs contain no computer-assisted step. The floors $\delta_H$ are obtained by compactness, and explicit but crude values are given in Corollary~\ref{cor:explicit}; the explicit floors and constants of Appendix~\ref{app:lower} are crude. The membership of $G_9$ in $\cC$, its nine-state public equilibrium, $65$ dates of an aperiodic calendar of the construction of Section~\ref{sec:aperiodic} and twelve periodic profiles of the type used for the upper bound are also checked in exact rational arithmetic by programs. Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}, among them the statements of the notes of E.~Gershuni, whose proofs we have not verified, and the existence theorem of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}), which is used only in remarks. There is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: Theorem~\ref{thm:low} is an existence result with upper bounds on the period, and rationality at rank four is open; nothing is claimed at rank five or more beyond one game; the fixed-period floors are explicit but crude; the lower bound concerns the first date and common periods; several ingredients come from the literature and the earlier parts; and the programs check one game and finitely many profiles.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python, with one file in JavaScript, and are at \url{https://github.com/tatashbar/quitting-games-rank-boundary}, in the folder \texttt{code}, with the data file \texttt{rank\_five\_game\_and\_public\_signal.json}. The file \texttt{code/README.md} gives the command of each program, the statement that it supports and the last line that it prints. The saved output of each program is in the folder \texttt{code/outputs}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\appendix
+
+\section{Proof of the lower bound on the period}\label{app:lower}
+
+Throughout this appendix $0<\varepsilon\le e^{-400}$, $L=\log(1/\varepsilon)\ge400$,
+\[
+ \delta=\varepsilon^{1/2},\qquad \gamma=\varepsilon^{1/8},
+\]
+and all payoffs of $G_9$ are bounded by $4$ in absolute value. The profiles are ordinary profiles of $G_9$, with the notation of Section~\ref{sec:floor}. The constants below are crude; at each step we state the numerical inequality that is used. All of them hold at $L=400$, and each has a left-hand side of the form $(\text{constant})\cdot L^ke^{-cL}$ with $k\le3$ and $c\ge\frac18$, or a constant times $\varepsilon$, which decreases in $L$ for $L\ge24$; so they hold for all $L\ge400$.
+
+\subsection{Reach}
+
+\begin{lemma}[Reach]\label{lem:reach}
+Let a profile have $\Reg\le\varepsilon$, and let $t$ be a date with $S_t\ge\delta$. Then
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=2pt]
+\item $U_i(t)-V_i(t)\le\delta$, $\ell_i(t)\le\delta$ and $p_i(t)U_i(t)\le\delta$ for every $i$, and the probability of a joint quit at $t$, given that $t$ is live, is at most $9\delta$;
+\item $p_k(t)\le0.99$ for every player $k$;
+\item $c_\varnothing(t)\ge1/112$.
+\end{enumerate}
+Consequently $S_t\ge112^{-t}\ge\delta$ for every $t\le L/(2\log112)$.
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:loss}(b), $S_t(U_i(t)-V_i(t))\le\varepsilon$ and $S_t\ell_i(t)\le\varepsilon$; divide by $S_t\ge\delta=\varepsilon/\delta$. Then $p_iU_i\le\ell_i$ by Lemma~\ref{lem:loss}(a). The probability of a joint quit is $J=\sum_tS_t\Pr_t(|D|\ge2)\le9\varepsilon$ by Lemma~\ref{lem:loss}(c), so the conditional probability at $t$ is at most $9\varepsilon/S_t\le9\delta$.
+
+(ii) Suppose $p_j(t)>0.99$. For $k\ne j$, $p_j(t)p_k(t)$ is at most the probability of a joint quit, so $p_k(t)\le9\delta/0.99$, and $j$ quits alone with probability at least $0.99(1-8\cdot9\delta/0.99)\ge0.99(1-73\delta)\ge0.98$. Choose $i$ with $M_{ij}\le-\frac12$ (Lemma~\ref{lem:class9}); then $V_i(t)\le0.98\cdot(-\frac12)+0.02\cdot4=-0.41$. But $V_i(t)\ge U_i(t)-\delta\ge-\delta$ by (i) and Lemma~\ref{lem:loss}(a), a contradiction since $\delta<0.41$.
+
+(iii) Let $j$ have the largest quit probability at $t$, and let $\varrho_j=1-\prod_{k\ne j}(1-p_k(t))$ be the probability that some other player quits. Then $\varrho_j\le\sum_{k\ne j}p_k(t)\le8p_j(t)$, and the probability of a joint quit is at least $p_j(t)\varrho_j\ge\varrho_j^2/8$; so $\varrho_j^2\le72\delta$ and $\varrho_j\le9\delta^{1/2}$. Hence $c_\varnothing(t)=(1-p_j(t))(1-\varrho_j)\ge0.01(1-9\delta^{1/2})\ge1/112$.
+
+For the last statement argue by induction: $S_0=1$; if $t+1\le L/(2\log112)$ and $S_t\ge112^{-t}$, then $S_t\ge112^{-L/(2\log112)}=e^{-L/2}=\delta$, so (iii) applies at $t$ and $S_{t+1}=c_\varnothing(t)S_t\ge112^{-(t+1)}$.
+\end{proof}
+
+From now on until Section~\ref{app:end}, a profile is fixed that is periodic with period $H$ and has $\Reg\le\varepsilon$, and we assume
+\[
+ H<L/73 .
+\]
+Since $2\log112<9.44<73$, Lemma~\ref{lem:reach} gives $S_t\ge\delta$ for all $t\le H$. By periodicity the continuation profile from $t+H$ equals that from $t$, so $U(t)$, $V(t)$, $\ell(t)$ and $p(t)$ are periodic in $t$, and the conclusions (i)--(iii) of Lemma~\ref{lem:reach} hold at every date. The probability that nobody quits during $H$ consecutive dates is the same from every date, namely $\varrho=S_H$; put $A_0=1-\varrho$.
+
+\subsection{Absorption in one period}
+
+\begin{lemma}\label{lem:absorb}
+$A_0\ge0.006$. In particular the game ends with probability one.
+\end{lemma}
+
+\begin{proof}
+Let $x_j$ be the probability that the game ends with $j$ quitting alone, and $v=Mx$. The remaining outcomes, joint quits and Never, have probability at most $J+\Prob(\text{Never})\le10\varepsilon$ by Lemma~\ref{lem:loss}(c),(d); so $\sum_jx_j\ge1-10\varepsilon$ and $|V_i(0)-v_i|\le4\cdot10\varepsilon=40\varepsilon$. As $V_i(0)\ge U_i(0)-\varepsilon\ge-\varepsilon$, we get $v_i\ge-41\varepsilon$ for every $i$.
+
+If $x_j>0.9$ for some $j$, choose $i$ with $M_{ij}\le-\frac12$; then $v_i\le-0.45+0.1\cdot4=-0.05<-41\varepsilon$, which is impossible. So $\max_jx_j\le0.9$, and by (R) with reciprocal sums at least $1$,
+\begin{align*}
+ x^\top Mx&=\sum_{j<k}(M_{jk}+M_{kj})x_jx_k\ge\sum_{j<k}x_jx_k=\tfrac12\Bigl(\bigl(\textstyle\sum x\bigr)^2-\sum x_j^2\Bigr)\\
+ &\ge\tfrac12\bigl(\textstyle\sum x\bigr)\bigl(\textstyle\sum x-\max x\bigr)\ge\tfrac12(1-10\varepsilon)(0.1-10\varepsilon)\ge0.049 .
+\end{align*}
+For a date $s<H$, the law of the terminal outcome from date $0$ is the sub-law of the outcomes at dates before $s$, of mass $1-S_s\le A_0$, plus $S_s$ times the law from $s$; so $|V_i(s)-V_i(0)|\le4(1-S_s)+4(1-S_s)\le8A_0$. By periodicity $V_i(t)\ge v_i-40\varepsilon-8A_0$ for every date $t$, and therefore $U_i(t)\ge\max\{0,V_i(t)\}\ge(v_i-40\varepsilon-8A_0)_+$. Now $\sum_tS_tp_i(t)$ is the probability that $i$ is among the final quitters, which is at least $x_i$, and $\sum_tS_tp_i(t)U_i(t)\le\sum_tS_t\ell_i(t)\le\varepsilon$ by Lemma~\ref{lem:loss}(a),(b). Hence $x_i(v_i-40\varepsilon-8A_0)_+\le\varepsilon$, so $x_iv_i\le\varepsilon+x_i(40\varepsilon+8A_0)$, and summing over the nine players with $\sum x\le1$,
+\[
+ 0.049\le x^\top Mx\le9\varepsilon+40\varepsilon+8A_0 .
+\]
+So $A_0\ge(0.049-49\varepsilon)/8\ge0.006$. Since nobody quits during $kH$ consecutive dates with probability $(1-A_0)^k\to0$, the game ends with probability one.
+\end{proof}
+
+\subsection{Pruning to one possible quitter per date}
+
+At each date $t$ let $\kappa(t)$ be a player with the largest quit probability (the smallest in a fixed order among ties). Define the \emph{pruned} profile $\hat p$, periodic with period $H$: if $p_{\kappa(t)}(t)\ge\gamma$, the date is \emph{retained}, $\hat p_{\kappa(t)}(t)=p_{\kappa(t)}(t)$ and $\hat p_k(t)=0$ for $k\ne\kappa(t)$; otherwise the date is \emph{idle} and $\hat p(t)=0$. We write $\hat q_t=p_{\kappa(t)}(t)\in[\gamma,0.99]$ at a retained date, $\hat q_t=0$ at an idle date, $\tau_t=-\log(1-\hat q_t)$, and put a hat on the quantities of $\hat p$.
+
+\begin{lemma}[Pruning]\label{lem:prune}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item $\sum_k|p_k(t)-\hat p_k(t)|\le9\gamma$ at every date.
+\item $\hat A=1-\prod_{t<H}(1-\hat q_t)\ge0.003$, and under $\hat p$ the game ends with probability one, always with a single quitter.
+\item $|\hat V_i(s)-V_i(s)|\le\eta$ for every player $i$ and date $s$, where $\eta=36000\,H\gamma$.
+\item At a retained date $s$, $|\hat V_{\kappa(s)}(s)|\le2\eta$ and $|\hat V_{\kappa(s)}(s+1)|\le200\eta$. At every date $s$, $\hat V_k(s)\ge-2\eta$ for every $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At a retained date, $p_{\kappa}p_k\le9\delta$ for $k\ne\kappa=\kappa(t)$ (Lemma~\ref{lem:reach}(i)), so $p_k\le9\delta/\gamma=9\varepsilon^{3/8}$ and the deleted mass is at most $72\varepsilon^{3/8}\le9\gamma$. At an idle date all nine quit probabilities are below $\gamma$.
+
+(b), (c) Couple the two profiles by drawing, for each player and date, one uniform random number, which decides the choice under both profiles. From any date $s$, the probability that the sets of quitters differ at some of the dates $s,\dots,s+H-1$ is at most $\varepsilon_1=9H\gamma$, by (a); note $\varepsilon_1\le0.003$. In particular $|\varrho-\hat\varrho|\le\varepsilon_1$, where $\hat\varrho=1-\hat A$, so $\hat A\ge A_0-\varepsilon_1\ge0.003$ by Lemma~\ref{lem:absorb}. Under $\hat p$ at most one player quits at a date, and nobody quits during $kH$ dates with probability $\hat\varrho^k\to0$. Let $g_i(s)$ be the expected payoff of $i$ from outcomes at the dates $s,\dots,s+H-1$, given that $s$ is live, and $\hat g_i(s)$ the same for $\hat p$. On the event that the coupled sets of quitters agree at these dates the two payoffs coincide, and otherwise they differ by at most $8$; so $|g_i(s)-\hat g_i(s)|\le8\varepsilon_1$, and $|g_i(s)|\le4A_0$. Since the game ends with probability one under both profiles and the continuation from $s+H$ equals that from $s$, $V_i(s)=g_i(s)+\varrho V_i(s)$, that is, $V_i(s)=g_i(s)/A_0$, and $\hat V_i(s)=\hat g_i(s)/\hat A$. Hence
+\[
+ |V_i(s)-\hat V_i(s)|\le\frac{|g_i(s)-\hat g_i(s)|}{\hat A}+|g_i(s)|\,\frac{|\hat A-A_0|}{A_0\hat A}\le\frac{8\varepsilon_1+4\varepsilon_1}{0.003}=4000\,\varepsilon_1=36000\,H\gamma .
+\]
+
+(d) At a retained date $s$ with $\kappa=\kappa(s)$, Lemma~\ref{lem:reach}(i) gives $U_\kappa(s)\le\delta/\hat q_s\le\delta/\gamma=\varepsilon^{3/8}$ and $V_\kappa(s)\ge U_\kappa(s)-\delta\ge-\delta$; so $|V_\kappa(s)|\le\varepsilon^{3/8}\le\gamma\le\eta$ and $|\hat V_\kappa(s)|\le2\eta$ by (c). Under $\hat p$ only $\kappa$ quits at $s$, and it receives $M_{\kappa\kappa}=0$, so $\hat V_\kappa(s)=(1-\hat q_s)\hat V_\kappa(s+1)$ and $|\hat V_\kappa(s+1)|\le2\eta/0.01=200\eta$. Finally $V_k(s)\ge U_k(s)-\delta\ge-\delta$ and (c) give $\hat V_k(s)\ge-\delta-\eta\ge-2\eta$.
+\end{proof}
+
+\subsection{The blocks stay near the boundary}
+
+By Lemma~\ref{lem:prune}(b), $\hat p$ is a periodic calendar with one possible quitter per date in which play ends with probability one, so its blocks $a_s,b_s\in\R^3$ of Section~\ref{sec:game9} are defined, periodic in $s$, with $\sum a_s=\sum b_s=1$, $\hat V_{(k,l)}(s)=a_{s,k}+b_{s,l}$, and, by \eqref{eq:blockrec}, $a_s=\hat q_sA_i+(1-\hat q_s)a_{s+1}$ and $b_s=\hat q_sD_j+(1-\hat q_s)b_{s+1}$ at a retained date with actor $(i,j)$, and $a_s=a_{s+1}$, $b_s=b_{s+1}$ at an idle date. Put $\mu_s=\min a_s$ and $\nu_s=\min b_s$.
+
+\begin{lemma}\label{lem:nearboundary}
+Let $\zeta=67400\,H\eta$; note $\zeta\le0.01$. For every date $s$, $|\mu_s|\le\zeta$ and $|\nu_s|\le\zeta$, so all coordinates of $a_s$ and $b_s$ lie in $[-\zeta,1+2\zeta]$. At a retained date $s$ with actor $(i,j)$, $|a_{s,i}|,|a_{s+1,i}|,|b_{s,j}|,|b_{s+1,j}|\le2\zeta$.
+\end{lemma}
+
+\begin{proof}
+For every $s$, $\mu_s+\nu_s=\min_{k,l}\hat V_{(k,l)}(s)\ge-2\eta$ by Lemma~\ref{lem:prune}(d). At a retained date $s$ with actor $(i,j)$, $a_{s,i}+b_{s,j}=\hat V_{(i,j)}(s)\le2\eta$, so the two nonnegative numbers $a_{s,i}-\mu_s$ and $b_{s,j}-\nu_s$ have sum at most $4\eta$; in the same way $a_{s+1,i}-\mu_{s+1}$ and $b_{s+1,j}-\nu_{s+1}$ are nonnegative with sum at most $202\eta$. Since $A_{ii}=0$, $a_{s,i}=(1-\hat q_s)a_{s+1,i}$. Hence
+\[
+ \mu_s\le a_{s,i}=(1-\hat q_s)a_{s+1,i}\le(1-\hat q_s)\mu_{s+1}+202\eta,\qquad \mu_s\ge a_{s,i}-4\eta\ge(1-\hat q_s)\mu_{s+1}-4\eta,
+\]
+so $|\mu_s-(1-\hat q_s)\mu_{s+1}|\le202\eta$; at an idle date $\mu_s=\mu_{s+1}$. Composing over the $H$ dates $s,\dots,s+H-1$ gives $\mu_s=\hat\varrho\mu_{s+H}+R$ with $|R|\le202H\eta$, because each error is multiplied by a product of factors at most $1$. As $\mu_{s+H}=\mu_s$, $|\mu_s|\le202H\eta/\hat A\le202H\eta/0.003\le\zeta$. The same holds for $\nu_s$, using $D_{jj}=0$. Since $\sum a_s=1$ and all coordinates are at least $-\zeta$, each is at most $1+2\zeta$. At a retained date, $0\le a_{s,i}-\mu_s\le4\eta$ and $0\le a_{s+1,i}-\mu_{s+1}\le202\eta\le\zeta$, which give the last statement, and likewise for $b$.
+\end{proof}
+
+\subsection{Reading the clocks}
+
+For $a\in\R^3$ with $\sum a=1$ and $|\min a|\le\zeta$ put
+\[
+ \Pi(a)=\frac{a-(\min a)\one}{1-3\min a}\in\partial\Delta,\qquad \Theta_A(a)=\theta_A(\Pi(a)),
+\]
+and define $\Theta_D$ in the same way with $\theta_D$. Then $\Pi(a)-a=(\min a)(3a-\one)/(1-3\min a)$, and if all coordinates of $a$ lie in $[-\zeta,1+2\zeta]$, then $\|\Pi(a)-a\|_\infty\le\zeta(2+6\zeta)/(1-3\zeta)\le3\zeta$. We write $|\cdot|$ for the distance on the circles $\R/(3\log2)\Z$ and $\R/(3\log3)\Z$, and on the edge $E_i$ we write $\theta_A=i\log2+\lambda_A(y)$ with $\lambda_A(y)=\log\frac{2}{1+y}$, and $\theta_D=j\log3+\lambda_D(y)$ with $\lambda_D(y)=\log\frac{3/2}{1/2+y}$; these formulas define $\lambda_A,\lambda_D$ for $y>-1$ and $y>-\frac12$. On $[-3\zeta,1+3\zeta]$ their derivatives are bounded by $1/(\frac12-3\zeta)\le3$ in absolute value, and on $[0,1]$ by $2$.
+
+\begin{lemma}[Clocks are Lipschitz]\label{lem:lip}
+For $p,q\in\partial\Delta$, $|\theta_A(p)-\theta_A(q)|\le4\|p-q\|_\infty$ and $|\theta_D(p)-\theta_D(q)|\le4\|p-q\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+If $p,q$ lie on one edge $E_i$, their parameters differ by at most $\|p-q\|_\infty$ and the bound $2$ on the derivative gives the claim. Two different edges are $E_i$ and $E_{i+1}$ for some $i$, with the common vertex $e_{i-1}$. Let $p\in E_i$ with parameter $y_p=p_{i+1}$ and $q\in E_{i+1}$ with parameter $y_q=q_{i+2}$, so $q_i=1-y_q$; the vertex is $y_p=0$ on $E_i$ and $y_q=1$ on $E_{i+1}$. Then $\|p-q\|_\infty\ge\max\{|p_{i+1}-q_{i+1}|,|p_i-q_i|\}=\max\{y_p,1-y_q\}$, and the clock distance from $p$ to the vertex is at most $2y_p$, and from the vertex to $q$ at most $2(1-y_q)$.
+\end{proof}
+
+\begin{lemma}[Reading a point near an edge]\label{lem:read}
+Let $a\in\R^3$ with $\sum a=1$, $|\min a|\le\zeta$ and all coordinates in $[-\zeta,1+2\zeta]$. Let $q'$ satisfy $\sum q'=1$, $q'_i=0$, with $y'=q'_{i+1}\in[-3\zeta,1+3\zeta]$ and $\|a-q'\|_\infty\le2\zeta$. Then $|\Theta_A(a)-(i\log2+\lambda_A(y'))|\le41\zeta$. The same holds for $D$.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde y$ be $y'$ clipped to $[0,1]$ and $\tilde q\in E_i$ the point with parameter $\tilde y$; then $\|\tilde q-q'\|_\infty=|\tilde y-y'|\le3\zeta$, so $\|\Pi(a)-\tilde q\|_\infty\le3\zeta+2\zeta+3\zeta=8\zeta$, and Lemma~\ref{lem:lip} gives $|\theta_A(\Pi(a))-\theta_A(\tilde q)|\le32\zeta$. Moreover $\theta_A(\tilde q)=i\log2+\lambda_A(\tilde y)$ and $|\lambda_A(\tilde y)-\lambda_A(y')|\le3\cdot3\zeta$.
+\end{proof}
+
+\begin{lemma}[One date]\label{lem:onedate}
+At every retained date $s$, $|\Theta_A(a_s)-\Theta_A(a_{s+1})-\tau_s|\le82\zeta$ and $|\Theta_D(b_s)-\Theta_D(b_{s+1})-\tau_s|\le82\zeta$. At an idle date $a_s=a_{s+1}$, $b_s=b_{s+1}$ and $\tau_s=0$.
+\end{lemma}
+
+\begin{proof}
+Let the actor be $(i,j)$ and put $q=a_{s+1}+a_{s+1,i}(e_{i-1}-e_i)$. Then $\sum q=1$, $q_i=0$, $\|q-a_{s+1}\|_\infty=|a_{s+1,i}|\le2\zeta$ by Lemma~\ref{lem:nearboundary}, and $y=q_{i+1}=a_{s+1,i+1}\in[-\zeta,1+2\zeta]$. Let $\hat q=\hat q_s$ and $q^\flat=\hat qA_i+(1-\hat q)q$. By Lemma~\ref{lem:clockstep}, $q^\flat$ lies on the line $\{a_i=0\}$ with parameter $y^\flat$, $1+y^\flat=(1-\hat q)(1+y)$, so $\lambda_A(y^\flat)=\lambda_A(y)+\tau_s$ and $y^\flat\le y$. Since $a_s=\hat qA_i+(1-\hat q)a_{s+1}$, $\|q^\flat-a_s\|_\infty=(1-\hat q)\|q-a_{s+1}\|_\infty\le2\zeta$, and $y^\flat\ge a_{s,i+1}-2\zeta\ge-3\zeta$. Lemma~\ref{lem:read}, applied to $(a_{s+1},q)$ and to $(a_s,q^\flat)$, gives
+\[
+ |\Theta_A(a_{s+1})-(i\log2+\lambda_A(y))|\le41\zeta,\qquad |\Theta_A(a_s)-(i\log2+\lambda_A(y)+\tau_s)|\le41\zeta .
+\]
+For $D$ the same argument applies with $\frac12+y^\flat=(1-\hat q)(\frac12+y)$.
+\end{proof}
+
+\subsection{End of the proof}\label{app:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Suppose $H<L/73$. Summing Lemma~\ref{lem:onedate} over the dates $0,\dots,H-1$ and using $a_H=a_0$, $b_H=b_0$, the number $T=\sum_{s<H}\tau_s=-\log(1-\hat A)$ satisfies
+\[
+ \operatorname{dist}(T,3\log2\,\Z)\le\Delta,\qquad \operatorname{dist}(T,3\log3\,\Z)\le\Delta,\qquad \Delta=82H\zeta\le2\cdot10^{11}H^3\gamma ,
+\]
+since $82\cdot67400\cdot36000\le2\cdot10^{11}$. Here $T\ge\hat A\ge0.003$, $T\le H\log100$ because every $\hat q_s\le0.99$, and $\Delta<0.0015$. Choose integers $m,n$ with $|T-3m\log2|\le\Delta$ and $|T-3n\log3|\le\Delta$. Since $T-\Delta>0$, $m,n\ge1$, and $2^m\ne3^n$ by parity. Let $X=\max\{2^m,3^n\}$ and $Y=\min\{2^m,3^n\}$; then $X-Y\ge1$ and, by $\log(1+u)\ge u/(1+u)$,
+\[
+ |m\log2-n\log3|=\log\Bigl(1+\frac{X-Y}{Y}\Bigr)\ge\frac{X-Y}{X}\ge\frac1X .
+\]
+As $3m\log2$ and $3n\log3$ are at most $T+\Delta\le H\log100+1$, we have $X\le e^{1/3}100^{H/3}$, so
+\[
+ 2\Delta\ge|3m\log2-3n\log3|\ge3e^{-1/3}100^{-H/3},\qquad\text{hence}\qquad 100^{-H/3}\le\Delta\le2\cdot10^{11}H^3e^{-L/8},
+\]
+using $\frac32e^{-1/3}\ge1$. Taking logarithms and using $\log H\le H-1$,
+\[
+ \frac L8\le\log(2\cdot10^{11})+3\log H+\frac H3\log100\le23.03+4.5351\,H,
+\]
+so $H\ge(L-184.3)/36.29\ge0.539L/36.29>L/73$, since $L\ge400$. This contradicts $H<L/73$.
+
+The numerical inequalities used along the way, under $H<L/73$ and $L\ge400$, are: $73\delta\le1/99$ (Lemma~\ref{lem:reach}(ii)); $9\delta^{1/2}\le0.1$ and $\delta<0.41$; $8\varepsilon^{1/4}\le1$ (so $72\varepsilon^{3/8}\le9\gamma$); $(1-10\varepsilon)(0.1-10\varepsilon)/2\ge0.049$ and $(0.049-49\varepsilon)/8\ge0.006$ and $41\varepsilon<0.05$; $\varepsilon_1=9H\gamma\le0.003$; $\zeta=67400\cdot36000\,H^2\gamma\le0.01$; and $\Delta\le2\cdot10^{11}H^3\gamma<0.0015$. At $L=400$ and $H=L/73$ the last three left-hand sides are about $10^{-20}$, $1.4\cdot10^{-11}$ and $6.4\cdot10^{-9}$. Also used are $2\log112<9.44$, $\zeta\le1/18$, $202\eta\le\zeta$, $\delta\le\gamma\le\eta$, $\frac32e^{-1/3}\ge1$ and $\log(2\cdot10^{11})\le26.03$.
+\end{proof}
+
+\subsection{Explicit floors}
+
+\begin{corollary}[Explicit floors]\label{cor:explicit}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item Every ordinary profile of $G_9$ that is periodic with period $H$ has $\Reg\ge\min\{e^{-400},e^{-73H}\}$.
+\item Let $0<\varepsilon\le e^{-800}$. Every ordinary profile of $G_9$ that is ultimately periodic with transient $T_0$ and period $H$ and has $\Reg\le\varepsilon$ satisfies $\max\{T_0,H\}\ge\log(1/\varepsilon)/146$. Consequently every ordinary profile of $G_9$ that is ultimately periodic with transient at most $H$ and period at most $H$ has $\Reg\ge\min\{e^{-800},e^{-146H}\}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) If $0<\Reg<\min\{e^{-400},e^{-73H}\}$, Theorem~\ref{thm:lower} with $\varepsilon=\Reg$ gives $H\ge\log(1/\Reg)/73>H$. If $\Reg=0$, apply it with $\varepsilon=\min\{e^{-400},e^{-73(H+1)}\}$ to get $H\ge H+1$.
+
+(b) Let $L=\log(1/\varepsilon)\ge800$. If $T_0>L/(2\log112)$, then $T_0>L/146$. Otherwise Lemma~\ref{lem:reach}, which holds for every ordinary profile with $\Reg\le\varepsilon\le e^{-400}$, gives $S_{T_0}\ge\delta$. The continuation profile from $T_0$ is periodic with period $H$, and by Lemma~\ref{lem:loss}(b) its initial regret is at most $\varepsilon/S_{T_0}\le\delta=e^{-L/2}\le e^{-400}$; Theorem~\ref{thm:lower} gives $H\ge(L/2)/73=L/146$. For the floor, let the transient and the period be at most $H$. If $0<\Reg<\min\{e^{-800},e^{-146H}\}$, the first statement with $\varepsilon=\Reg$ gives $H\ge\max\{T_0,H'\}\ge\log(1/\Reg)/146>H$, where $H'$ is the period; if $\Reg=0$, apply it with $\varepsilon=\min\{e^{-800},e^{-146(H+1)}\}$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs2024}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{akrs2026}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock The {APS} approach for undiscounted quitting games.
+\newblock \emph{International Journal of Game Theory}, 55\penalty0 (1), article
+  19, 2026.
+\newblock \doi{10.1007/s00182-026-00982-6}.
+
+\bibitem{atashbar2026a}
+T. Atashbar.
+\newblock A finite certificate for exact-equilibrium nonexistence in cyclic
+  quitting games.
+\newblock Part~1 of this series, 2026a.
+\newblock \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}.
+\newblock \doi{10.5281/zenodo.25037246}.
+
+\bibitem{atashbar2026b}
+T. Atashbar.
+\newblock Logarithmic-period approximation in tournament quitting games.
+\newblock Part~2 of this series, 2026b.
+\newblock \url{https://github.com/tatashbar/tournament-quitting-games-logarithmic-period}.
+\newblock \doi{10.5281/zenodo.25039623}.
+
+\bibitem{atashbar2026c}
+T. Atashbar.
+\newblock Game 201/2: Exact nonexistence and the unattained zero-regret infimum.
+\newblock Part~3 of this series, 2026c.
+\newblock \url{https://github.com/tatashbar/quitting-game-201-2-exact-nonexistence}.
+\newblock \doi{10.5281/zenodo.25059070}.
+
+\bibitem{atashbar2026d}
+T. Atashbar.
+\newblock Robust nonattainment of {Nash} equilibrium in a four-player quitting game.
+\newblock Part~4 of this series, 2026d.
+\newblock \url{https://github.com/tatashbar/quitting-game-robust-nonattainment}.
+\newblock \doi{10.5281/zenodo.25067942}.
+
+\bibitem{atashbar2026e}
+T. Atashbar.
+\newblock Exact nonexistence and logarithmic periods in forked quitting games.
+\newblock Part~5 of this series, 2026e.
+\newblock \url{https://github.com/tatashbar/quitting-games-forked-nonexistence}.
+\newblock \doi{10.5281/zenodo.25072200}.
+
+\bibitem{atashbar2026f}
+T. Atashbar.
+\newblock Public-state complexity of targeted equilibria in quitting games.
+\newblock Part~6 of this series, 2026f.
+\newblock \url{https://github.com/tatashbar/quitting-games-public-state-complexity}.
+\newblock \doi{10.5281/zenodo.25077892}.
+
+\bibitem{atashbar2026g}
+T. Atashbar.
+\newblock Private memory tradeoffs in quitting games.
+\newblock Part~7 of this series, 2026g.
+\newblock \url{https://github.com/tatashbar/quitting-games-private-memory}.
+\newblock \doi{10.5281/zenodo.25078036}.
+
+\bibitem{cowgill2026}
+B. Cowgill.
+\newblock Uniform {Nash} payoff in quitting games with planar singleton rewards.
+\newblock Note with Lean formalization, GitHub repository
+  bocowgill/planar-quitting-games, file PROOF.md at commit 08c9bed, 27 November
+  2026.
+\newblock \url{https://github.com/bocowgill/planar-quitting-games}.
+
+\bibitem{ftv1997}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Cyclic {Markov} equilibria in stochastic games.
+\newblock \emph{International Journal of Game Theory}, 26\penalty0
+  (3):\penalty0 303--314, 1997.
+\newblock \doi{10.1007/BF01263273}.
+
+\bibitem{gershuni2026cycle}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/exports/NO_MUTUALLY_NEGATIVE_SINGLETON_PAIR_UNIFORM_EQUILIBRIUM.md}
+  (Sections 5 and 10.7) at commit 5ecc8b8, 23 October 2026a.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026rank}
+E. Gershuni.
+\newblock Notes in the GitHub repository elazarg/UniformEquilibrium, files
+  \nolinkurl{math/exports/GENERIC_FOUR_PLAYER_SINGLETON_PATH_CLASSIFICATION.md}
+  at commit 97e6f17 and
+  \nolinkurl{math/exports/ALL_FOUR_PLAYER_SINGLETON_PATHS_HAVE_A_FINITE_TEST.md}
+  at commit fc597a1, 18 November 2026b.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026floor}
+E. Gershuni.
+\newblock Notes in the GitHub repository elazarg/UniformEquilibrium, files
+  \nolinkurl{math/exports/EVERY_FIRST_QUITTER_COALITION_CAN_BE_COMPULSORY.md}
+  at commit b414fa1 and
+  \nolinkurl{math/exports/ALL_FOUR_FIRST_QUITTERS_AND_UNBOUNDED_JOINT_DATES.md}
+  at commit cead5ed, 18 November 2026c.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026pub}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/notes/CODEX_EMMY_BOX__OBJECTIVES_AND_GLOBAL_SELECTION.md},
+  Section~13, at commit 16121a7, 11 October 2026d.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{solan2001}
+E. Solan.
+\newblock The dynamics of the {Nash} correspondence and $n$-player stochastic
+  games.
+\newblock \emph{International Game Theory Review}, 3\penalty0 (4):\penalty0
+  291--299, 2001.
+\newblock \doi{10.1142/S0219198901000488}.
+
+\bibitem{ss2020}
+E. Solan and O.~N. Solan.
+\newblock Quitting games and linear complementarity problems.
+\newblock \emph{Mathematics of Operations Research}, 45\penalty0 (2):\penalty0
+  434--454, 2020.
+\newblock \doi{10.1287/moor.2019.0996}.
+
+\bibitem{sv2001}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\end{thebibliography}
+
+\end{document}

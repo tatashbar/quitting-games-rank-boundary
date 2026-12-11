@@ -1,0 +1,20 @@
+$ python3 check_independently.py
+table: 512 coalition rows (Never, 9 singletons, 502 larger) equal the rebuild from Section 6.1
+class: diagonal 0; reciprocal sums in {1, 2} (1 if one index differs, 2 if both); every singleton column has an entry <= -1/2; two-person quits pay each quitter 0; harm graph strongly connected; rank 5; max |payoff| = 7/2 <= 4; 502 deletion sums, minimum 1
+boundary path: 65 legs from common sum 1 to 2^40, a unique legal active player at every point; first index advances by 1 exactly at powers of 2 (39 times), second index exactly at powers of 3 (25 times): normalised block periods 3 log 2 and 3 log 3
+ordinary calendar (65 dates, common sum 2^40 down to 1): truthful recursion, active value 0 now and after Wait, all values >= 0, Quit pays 0; no normalised state repeats; opponents' survival over three first-index edges at most 1/4
+periodic repetition of the first calendar segment of normalised length 3 m log 2:
+  m=1: period 4 dates, J = 0, initial regret <= 1.78572e-1 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 4.00000e0
+  m=2: period 9 dates, J = 0, initial regret <= 1.37649e-2 (player 1), bound 4*B0*e^(-2T/3) = 16*4^-m = 1.00000e0
+  m=3: period 14 dates, J = 0, initial regret <= 6.38172e-4 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 2.50000e-1
+  m=4: period 19 dates, J = 0, initial regret <= 4.36663e-4 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 6.25000e-2
+  m=5: period 24 dates, J = 0, initial regret <= 4.67209e-5 (player 5), bound 4*B0*e^(-2T/3) = 16*4^-m = 1.56250e-2
+  m=6: period 29 dates, J = 0, initial regret <= 1.05952e-5 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 3.90625e-3
+  m=7: period 34 dates, J = 0, initial regret <= 1.62473e-6 (player 2), bound 4*B0*e^(-2T/3) = 16*4^-m = 9.76563e-4
+  m=8: period 39 dates, J = 0, initial regret <= 6.88570e-8 (player 2), bound 4*B0*e^(-2T/3) = 16*4^-m = 2.44141e-4
+  m=9: period 44 dates, J = 0, initial regret <= 8.30295e-8 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 6.10352e-5
+  m=10: period 48 dates, J = 0, initial regret <= 1.03956e-8 (player 2), bound 4*B0*e^(-2T/3) = 16*4^-m = 1.52588e-5
+  m=11: period 53 dates, J = 0, initial regret <= 1.63132e-10 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 3.81470e-6
+  m=12: period 58 dates, J = 0, initial regret <= 2.58328e-10 (player 0), bound 4*B0*e^(-2T/3) = 16*4^-m = 9.53675e-7
+public signal: 9 states, actor (k+1,l+1) at (k,l) with p = 1/4, transitions equal the rebuild; truthful values solve the linear system and equal the file; J = 0; best deviation value from every state for every player equals the truthful value (regret 0); minimum two-date opponent quitting probability 1/9; first-index change bound 1/12
+PASS

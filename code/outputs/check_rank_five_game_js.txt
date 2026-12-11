@@ -1,0 +1,2 @@
+$ node check_rank_five_game.js
+{"actors":9,"rank":5,"reciprocalMin":"1/1","closedHarm":true,"triangleRawGrowth":["2/1","3/1"],"publicBellmanChecks":81,"status":"PASS"}
