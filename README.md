@@ -20,7 +20,11 @@ doi:10.5281/zenodo.25077892. Part 7:
 [Private Memory Tradeoffs in Quitting Games](https://github.com/tatashbar/quitting-games-private-memory),
 doi:10.5281/zenodo.25078036. Part 9:
 [Joint Quitting in Approximate Equilibria of Quitting Games](https://github.com/tatashbar/quitting-games-joint-quitting),
-doi:10.5281/zenodo.25080673. Further parts are in preparation. Each part can be read on its own. The current
+doi:10.5281/zenodo.25080673. Part 10:
+[Exact Equilibrium and Infinite Clocks in Three-Player Quitting Games](https://github.com/tatashbar/quitting-games-infinite-clocks),
+doi:10.5281/zenodo.25102385. Part 11:
+[The Cost of Restricting Who Can Quit Together](https://github.com/tatashbar/quitting-games-restricted-supports),
+doi:10.5281/zenodo.25181579. Further parts are in preparation. Each part can be read on its own. The current
 list of parts, with a link to the repository of each (paper, programs and saved outputs), is at
 https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md (section Quitting games).
 
